@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalSend: qué es y cómo instalarlo · Angel García</title>
+  <meta name="description" content="Qué es LocalSend y cómo instalarlo en Windows, Mac y Ubuntu: comandos con winget, Homebrew, Snap y Flatpak, red y permisos." />
+  <link rel="canonical" href="https://www.angelgarciadatablog.com/localsend-pasar-archivos-sin-cables/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="LocalSend: qué es y cómo instalarlo" />
+  <meta property="og:description" content="Qué es LocalSend y cómo instalarlo en Windows, Mac y Ubuntu: comandos con winget, Homebrew, Snap y Flatpak, red y permisos." />
+  <meta property="og:url" content="https://www.angelgarciadatablog.com/localsend-pasar-archivos-sin-cables/" />
+  <meta property="og:image" content="https://www.angelgarciadatablog.com/assets/generico_og_banner_all_post.png" />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css?v=4" />
+  <link rel="stylesheet" href="/assets/post.css?v=3" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script>
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({"titulo": "LocalSend: qué es y cómo instalarlo", "categoria": "herramientas", "serie": "", "series_relacionadas": "", "slug": "localsend-pasar-archivos-sin-cables", "sistema_operativo": "Mac, Windows & Linux", "fecha_publicacion": "2026-11-29", "video_youtube": [], "videos_verticales": []});
+</script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KDXJ37SD');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KDXJ37SD"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav class="topnav">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="menu-btn" onclick="abrirSidebar()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="topnav-logo" href="/">Angel García</a>
+  </div>
+  <div class="topnav-links">
+    <a href="/">Inicio</a>
+    <div class="topnav-cursos">
+      <button type="button" class="topnav-cursos-btn" aria-expanded="false" aria-haspopup="true">Cursos<span class="topnav-chev"></span></button>
+      <div class="topnav-cursos-menu">
+        <a href="/curso-sql/">SQL desde cero<span>Gratis · 12 bloques</span></a>
+      </div>
+    </div>
+    <!-- Portafolio oculto hasta tener casos publicados: <a href="/portafolio">Portafolio</a> -->
+    <a href="https://www.youtube.com/@angelgarciadatablog" target="_blank">YouTube</a>
+    <a href="https://www.linkedin.com/in/angelgarciachanga/" target="_blank">LinkedIn</a>
+  </div>
+</nav>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="cerrarSidebar()"></div>
+
+<!-- SIDEBAR FIJO -->
+<aside id="sidebar">
+  <div class="search-box">
+    <input type="text" placeholder="Buscar..." oninput="filtrarSidebar(this.value)" />
+  </div>
+  <nav id="sidebarNav"></nav>
+</aside>
+
+<!-- LAYOUT POST -->
+<div class="post-layout">
+
+  <article class="post-content">
+    <a class="post-volver" href="/?cat=herramientas">← Volver a Herramientas</a>
+    <div class="post-meta">
+      <div class="post-meta-chips">
+        <span class="post-categoria">herramientas</span>
+        <span class="post-so">Mac, Windows & Linux</span>
+      </div>
+    </div>
+    <h1 class="post-titulo">LocalSend: qué es y cómo instalarlo</h1>
+    <div class="post-tags-row">
+      <div class="post-tags"><span class="post-tag">datablog</span> <span class="post-tag">herramientas</span></div>
+      <span class="post-updated">Actualizado: 2026-11-29</span>
+      <button class="btn-descargar" onclick="descargarPDF()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PDF
+      </button>
+    </div>
+    <hr class="post-divider" />
+    
+    
+    <div class="post-body" id="post-body"><h2>1. Qué es</h2>
+<p>LocalSend es una aplicación de código abierto para pasar archivos entre dispositivos por tu red local, sin cable ni cuenta y sin necesitar internet. Es como un AirDrop entre marcas distintas.</p>
+<h2>2. La página oficial</h2>
+<p>Aquí las direcciones van como texto, sin enlace. Así ves exactamente a dónde vas: cópiala y pégala en tu navegador.</p>
+<pre><code>https://localsend.org
+</code></pre>
+<p>El código y las descargas del proyecto están en:</p>
+<pre><code>https://github.com/localsend/localsend
+</code></pre>
+<p>La aplicación no se actualiza sola. Por eso el proyecto recomienda instalarla desde una tienda de aplicaciones o un gestor de paquetes.</p>
+<h2>3. Windows</h2>
+<pre><code>winget install --id LocalSend.LocalSend -e
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>winget install</code></td>
+<td>Instala un programa con el gestor de paquetes de Windows</td>
+</tr>
+<tr>
+<td><code>--id LocalSend.LocalSend</code></td>
+<td>Indica el identificador del paquete</td>
+</tr>
+<tr>
+<td><code>-e</code></td>
+<td>Exige que el identificador coincida exactamente</td>
+</tr>
+</tbody>
+</table>
+<p>El 29 de noviembre de 2026, este paquete descargaba el instalador desde las publicaciones del proyecto <code>localsend/localsend</code> en GitHub.</p>
+<p>Para actualizar:</p>
+<pre><code>winget upgrade --id LocalSend.LocalSend -e
+</code></pre>
+<h2>4. Mac</h2>
+<p>Si ya tienes Homebrew:</p>
+<pre><code>brew install --cask localsend
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>brew install</code></td>
+<td>Instala con Homebrew</td>
+</tr>
+<tr>
+<td><code>--cask</code></td>
+<td>Indica que es una aplicación de Mac</td>
+</tr>
+<tr>
+<td><code>localsend</code></td>
+<td>El nombre del paquete</td>
+</tr>
+</tbody>
+</table>
+<p>El 29 de noviembre de 2026, este paquete descargaba el instalador desde las publicaciones del proyecto en GitHub. Para actualizar:</p>
+<pre><code>brew upgrade --cask localsend
+</code></pre>
+<p><strong>Sin comandos:</strong> el proyecto también ofrece LocalSend en la App Store.</p>
+<h2>5. Ubuntu (Linux)</h2>
+<p>Elige <strong>una</strong> de estas formas.</p>
+<h3>Snap</h3>
+<pre><code>sudo snap install localsend
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sudo</code></td>
+<td>Ejecuta con permisos de administrador; te pedirá tu contraseña</td>
+</tr>
+<tr>
+<td><code>snap install localsend</code></td>
+<td>Instala LocalSend desde la tienda de Snap</td>
+</tr>
+</tbody>
+</table>
+<h3>Flatpak</h3>
+<p>Necesitas tener Flatpak instalado y el catálogo Flathub agregado.</p>
+<pre><code>flatpak install flathub org.localsend.localsend_app
+</code></pre>
+<p>Para abrirlo:</p>
+<pre><code>flatpak run org.localsend.localsend_app
+</code></pre>
+<h3>Archivo .deb</h3>
+<p>Descarga el <code>.deb</code> desde las publicaciones del proyecto en GitHub. Desde la carpeta donde quedó, instálalo con el nombre exacto de tu archivo:</p>
+<pre><code>sudo apt install ./LocalSend-&lt;version&gt;-linux-x86-64.deb
+</code></pre>
+<h2>6. En el celular</h2>
+<p>En iPhone está en la App Store y en Android en Google Play.</p>
+<h2>7. Para que los dispositivos se encuentren</h2>
+<ol>
+<li>Instala LocalSend en los dos dispositivos.</li>
+<li>Conéctalos a la misma red y abre la aplicación en los dos.</li>
+<li>Si el sistema pide permiso para acceder a la red local, acéptalo.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Si no se ven</th>
+<th>Qué revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Red de invitados, hotel u oficina</td>
+<td>La red puede aislar los dispositivos entre sí</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>El proyecto indica configurar la red como privada</td>
+</tr>
+<tr>
+<td>Firewall</td>
+<td>LocalSend usa el puerto <code>53317</code> (TCP y UDP)</td>
+</tr>
+</tbody>
+</table>
+<p>En Ubuntu, <strong>solo si</strong> tienes activo el firewall <code>ufw</code> y no llegan los archivos:</p>
+<pre><code>sudo ufw allow 53317
+</code></pre>
+<p>Ese comando permite las conexiones entrantes por el puerto <code>53317</code>.</p>
+<h2>8. Seguridad</h2>
+<table>
+<thead>
+<tr>
+<th>Punto</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cifrado</td>
+<td>Según el proyecto, los datos viajan por HTTPS, con un certificado que genera cada dispositivo</td>
+</tr>
+<tr>
+<td>Opción de apagarlo</td>
+<td>La aplicación permite desactivar el cifrado; déjalo activado</td>
+</tr>
+<tr>
+<td>Compartir por enlace para el navegador</td>
+<td>Según el protocolo del proyecto, usa HTTP sin cifrar</td>
+</tr>
+<tr>
+<td>Mi recomendación</td>
+<td>Úsalo en el Wi-Fi de tu casa</td>
+</tr>
+</tbody>
+</table>
+<h2>9. Recursos</h2>
+<p>Direcciones para copiar y pegar:</p>
+<table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Dirección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sitio oficial</td>
+<td><code>https://localsend.org</code></td>
+</tr>
+<tr>
+<td>Proyecto y guía</td>
+<td><code>https://github.com/localsend/localsend</code></td>
+</tr>
+<tr>
+<td>Protocolo</td>
+<td><code>https://github.com/localsend/protocol</code></td>
+</tr>
+</tbody>
+</table></div>
+    
+    <nav class="post-nav">
+      
+      
+    </nav>
+  </article>
+
+  <!-- TOC DERECHO -->
+  <aside class="sidebar-der">
+    <div class="sidebar-section-title">En esta página</div>
+    <nav class="toc-lista" id="toc"></nav>
+  </aside>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>const CURRENT_SLUG = 'localsend-pasar-archivos-sin-cables';</script>
+<script src="/assets/sidebar.js?v=7"></script>
+<script src="/assets/post.js?v=2"></script>
+
+</body>
+</html>
