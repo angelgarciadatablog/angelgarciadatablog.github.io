@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obsidian: qué es y cómo instalarlo · Angel García</title>
+  <meta name="description" content="Qué es Obsidian y cómo instalarlo en Windows, Mac y Ubuntu: comandos con winget, Homebrew, Snap y Flatpak, y la página oficial." />
+  <link rel="canonical" href="https://www.angelgarciadatablog.com/obsidian-todo-en-un-solo-lugar/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Obsidian: qué es y cómo instalarlo" />
+  <meta property="og:description" content="Qué es Obsidian y cómo instalarlo en Windows, Mac y Ubuntu: comandos con winget, Homebrew, Snap y Flatpak, y la página oficial." />
+  <meta property="og:url" content="https://www.angelgarciadatablog.com/obsidian-todo-en-un-solo-lugar/" />
+  <meta property="og:image" content="https://www.angelgarciadatablog.com/assets/generico_og_banner_all_post.png" />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css?v=4" />
+  <link rel="stylesheet" href="/assets/post.css?v=3" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script>
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({"titulo": "Obsidian: qué es y cómo instalarlo", "categoria": "herramientas", "serie": "", "series_relacionadas": "", "slug": "obsidian-todo-en-un-solo-lugar", "sistema_operativo": "Mac, Windows & Linux", "fecha_publicacion": "2026-11-29", "video_youtube": [], "videos_verticales": []});
+</script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KDXJ37SD');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KDXJ37SD"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav class="topnav">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="menu-btn" onclick="abrirSidebar()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="topnav-logo" href="/">Angel García</a>
+  </div>
+  <div class="topnav-links">
+    <a href="/">Inicio</a>
+    <div class="topnav-cursos">
+      <button type="button" class="topnav-cursos-btn" aria-expanded="false" aria-haspopup="true">Cursos<span class="topnav-chev"></span></button>
+      <div class="topnav-cursos-menu">
+        <a href="/curso-sql/">SQL desde cero<span>Gratis · 12 bloques</span></a>
+      </div>
+    </div>
+    <!-- Portafolio oculto hasta tener casos publicados: <a href="/portafolio">Portafolio</a> -->
+    <a href="https://www.youtube.com/@angelgarciadatablog" target="_blank">YouTube</a>
+    <a href="https://www.linkedin.com/in/angelgarciachanga/" target="_blank">LinkedIn</a>
+  </div>
+</nav>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="cerrarSidebar()"></div>
+
+<!-- SIDEBAR FIJO -->
+<aside id="sidebar">
+  <div class="search-box">
+    <input type="text" placeholder="Buscar..." oninput="filtrarSidebar(this.value)" />
+  </div>
+  <nav id="sidebarNav"></nav>
+</aside>
+
+<!-- LAYOUT POST -->
+<div class="post-layout">
+
+  <article class="post-content">
+    <a class="post-volver" href="/?cat=herramientas">← Volver a Herramientas</a>
+    <div class="post-meta">
+      <div class="post-meta-chips">
+        <span class="post-categoria">herramientas</span>
+        <span class="post-so">Mac, Windows & Linux</span>
+      </div>
+    </div>
+    <h1 class="post-titulo">Obsidian: qué es y cómo instalarlo</h1>
+    <div class="post-tags-row">
+      <div class="post-tags"><span class="post-tag">datablog</span> <span class="post-tag">herramientas</span></div>
+      <span class="post-updated">Actualizado: 2026-11-29</span>
+      <button class="btn-descargar" onclick="descargarPDF()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PDF
+      </button>
+    </div>
+    <hr class="post-divider" />
+    
+    
+    <div class="post-body" id="post-body"><h2>1. Qué es</h2>
+<p>Obsidian es una aplicación para ver, escribir y ordenar notas. Trabaja sobre una carpeta de tu computadora, y cada nota es un archivo de texto en formato Markdown (<code>.md</code>).</p>
+<p>Por eso tus notas no quedan encerradas en la aplicación: puedes abrirlas con otros programas, y una herramienta de inteligencia artificial con acceso a esa carpeta también puede leerlas.</p>
+<h2>2. La página oficial</h2>
+<p>Aquí las direcciones van como texto, sin enlace. Así ves exactamente a dónde vas: cópiala y pégala en tu navegador.</p>
+<pre><code>https://obsidian.md/download
+</code></pre>
+<p>Antes de descargar, revisa en la barra del navegador que el dominio sea <code>obsidian.md</code>.</p>
+<h2>3. Windows</h2>
+<p>Abre la terminal y ejecuta:</p>
+<pre><code>winget install --id Obsidian.Obsidian -e
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>winget install</code></td>
+<td>Instala un programa con el gestor de paquetes de Windows</td>
+</tr>
+<tr>
+<td><code>--id Obsidian.Obsidian</code></td>
+<td>Indica el identificador del paquete</td>
+</tr>
+<tr>
+<td><code>-e</code></td>
+<td>Exige que el identificador coincida exactamente</td>
+</tr>
+</tbody>
+</table>
+<p>La ayuda de Obsidian no menciona winget: la ficha del paquete está en el catálogo de winget. El 29 de noviembre de 2026, esa ficha descargaba el instalador desde las publicaciones de <code>obsidianmd</code> en GitHub, la cuenta donde Obsidian publica sus instaladores.</p>
+<p><strong>Sin comandos:</strong> descarga el instalador para Windows desde la página oficial y ábrelo.</p>
+<h2>4. Mac</h2>
+<p>Si ya tienes Homebrew, ejecuta en la Terminal:</p>
+<pre><code>brew install --cask obsidian
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>brew install</code></td>
+<td>Instala con Homebrew</td>
+</tr>
+<tr>
+<td><code>--cask</code></td>
+<td>Indica que es una aplicación de Mac, no solo un programa de terminal</td>
+</tr>
+<tr>
+<td><code>obsidian</code></td>
+<td>El nombre del paquete</td>
+</tr>
+</tbody>
+</table>
+<p>La ayuda de Obsidian tampoco menciona Homebrew. El 29 de noviembre de 2026, el paquete descargaba el instalador desde las publicaciones de <code>obsidianmd</code> en GitHub. Si no tienes Homebrew, su página oficial es:</p>
+<pre><code>https://brew.sh
+</code></pre>
+<p><strong>Sin comandos:</strong> descarga el instalador para Mac desde la página oficial de Obsidian, ábrelo y arrastra Obsidian a la carpeta Aplicaciones.</p>
+<h2>5. Ubuntu (Linux)</h2>
+<p>Elige <strong>una</strong> de estas formas.</p>
+<h3>Snap</h3>
+<pre><code>sudo snap install obsidian --classic
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sudo</code></td>
+<td>Ejecuta con permisos de administrador; te pedirá tu contraseña</td>
+</tr>
+<tr>
+<td><code>snap install obsidian</code></td>
+<td>Instala Obsidian desde la tienda de Snap</td>
+</tr>
+<tr>
+<td><code>--classic</code></td>
+<td>Permite que Obsidian acceda a archivos fuera del entorno aislado de Snap, como la carpeta de tus notas</td>
+</tr>
+</tbody>
+</table>
+<p>La página de descarga de Obsidian enlaza su ficha en la tienda de Snap. La ayuda de Obsidian explica otra variante: descargar el archivo <code>.snap</code> y, desde la carpeta donde quedó, instalarlo así (cambia la versión y la arquitectura por las de tu archivo):</p>
+<pre><code>snap install obsidian_&lt;version&gt;_&lt;arch&gt;.snap --dangerous --classic
+</code></pre>
+<p>Según la ayuda, <code>--dangerous</code> hace falta porque ese archivo no lo revisó Canonical, la empresa de Ubuntu. Úsalo solo con un archivo descargado desde la página oficial.</p>
+<h3>Flatpak</h3>
+<p>Necesitas tener Flatpak instalado y el catálogo Flathub agregado. La página de descarga de Obsidian marca esta opción como <strong>mantenida por la comunidad</strong>.</p>
+<pre><code>flatpak install flathub md.obsidian.Obsidian
+</code></pre>
+<p>Para abrirlo:</p>
+<pre><code>flatpak run md.obsidian.Obsidian
+</code></pre>
+<h3>Archivo .deb</h3>
+<p>Descarga el <code>.deb</code> desde la página oficial. Desde la carpeta donde quedó, instálalo con el nombre exacto de tu archivo:</p>
+<pre><code>sudo apt install ./obsidian_&lt;version&gt;_amd64.deb
+</code></pre>
+<p>El <code>./</code> le dice a <code>apt</code> que instale el archivo de esa carpeta.</p>
+<h3>AppImage</h3>
+<p>Descarga el AppImage desde la página oficial. No se instala: le das permiso de ejecución y lo abres.</p>
+<pre><code>chmod u+x Obsidian-&lt;version&gt;.AppImage
+./Obsidian-&lt;version&gt;.AppImage --no-sandbox
+</code></pre>
+<p><code>--no-sandbox</code> es parte del comando que publica la ayuda de Obsidian; esa opción abre la aplicación sin su entorno aislado.</p>
+<h2>6. En el celular</h2>
+<p>Obsidian también tiene aplicación para iPhone, iPad y Android. Se descarga desde la App Store o Google Play; en la página oficial de descarga están las opciones.</p>
+<h2>7. Primer paso</h2>
+<p>Al abrir Obsidian, elige abrir una carpeta como <strong>bóveda</strong> (<em>vault</em>). La bóveda es esa carpeta: todo lo que escribas queda ahí como archivos <code>.md</code>.</p>
+<h2>8. Recursos</h2>
+<p>Direcciones oficiales para copiar y pegar:</p>
+<table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Dirección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Descarga</td>
+<td><code>https://obsidian.md/download</code></td>
+</tr>
+<tr>
+<td>Guía de instalación</td>
+<td><code>https://obsidian.md/help/install</code></td>
+</tr>
+<tr>
+<td>Cómo guarda tus notas</td>
+<td><code>https://obsidian.md/help/data-storage</code></td>
+</tr>
+</tbody>
+</table></div>
+    
+    <nav class="post-nav">
+      
+      
+    </nav>
+  </article>
+
+  <!-- TOC DERECHO -->
+  <aside class="sidebar-der">
+    <div class="sidebar-section-title">En esta página</div>
+    <nav class="toc-lista" id="toc"></nav>
+  </aside>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>const CURRENT_SLUG = 'obsidian-todo-en-un-solo-lugar';</script>
+<script src="/assets/sidebar.js?v=7"></script>
+<script src="/assets/post.js?v=2"></script>
+
+</body>
+</html>
