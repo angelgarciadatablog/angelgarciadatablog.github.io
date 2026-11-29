@@ -9,6 +9,7 @@ const CATEGORIAS = {
   'claude-code':      'Claude Code',
   'git':              'Git',
   'google-cloud':     'Google Cloud',
+  'herramientas':     'Herramientas',
   'hojas-de-calculo': 'Hojas de cálculo',
   'linux':            'Linux',
   'portafolio-web':   'Portafolio web',
