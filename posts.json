@@ -54,7 +54,11 @@
     "updated": "2026-11-29",
     "posts-relacionados": [],
     "video-youtube": [],
-    "videos-verticales": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7713562825423211782",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7713563016003996949",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7713563171725921588"
+    ],
     "sistema-operativo": "mac-windows",
     "repositorio": "",
     "descripcion": "Diferencia entre root y usuario de IAM en AWS, qué asegurar primero como root y cómo crear tu usuario de todos los días.",
@@ -74,7 +78,11 @@
     "updated": "2026-11-29",
     "posts-relacionados": [],
     "video-youtube": [],
-    "videos-verticales": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7713561981457845525",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7713562451853233428",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7713562622997630229"
+    ],
     "sistema-operativo": "mac-windows",
     "repositorio": "",
     "descripcion": "Qué es AWS, cómo crear una cuenta de práctica, en qué se diferencia de la de una empresa y cómo cobra AWS, explicado desde cero.",
