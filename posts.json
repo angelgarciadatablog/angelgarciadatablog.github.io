@@ -1,5 +1,49 @@
 [
   {
+    "titulo": "Rutas relativas en Linux: el punto y los dos puntos",
+    "slug": "rutas-relativas-y-los-dos-puntos",
+    "categoria": "bash-shell",
+    "tags": [
+      "datablog",
+      "bash-shell"
+    ],
+    "updated": "2026-11-29",
+    "posts-relacionados": [],
+    "video-youtube": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7699287106052558101"
+    ],
+    "sistema-operativo": "mac-windows",
+    "repositorio": "",
+    "descripcion": "Qué significan . y .. en Linux, cómo subir y bajar entre carpetas con rutas cortas (../cusco), cómo explorar paso a paso y cuándo conviene la ruta completa con ~.",
+    "serie": "comandos-basicos-de-terminal",
+    "series-relacionadas": "",
+    "parte-anterior": "ls-asomarte-sin-moverte",
+    "parte-siguiente": ""
+  },
+  {
+    "titulo": "ls: asomarte a una carpeta sin moverte",
+    "slug": "ls-asomarte-sin-moverte",
+    "categoria": "bash-shell",
+    "tags": [
+      "datablog",
+      "bash-shell"
+    ],
+    "updated": "2026-11-29",
+    "posts-relacionados": [],
+    "video-youtube": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7699286884337421588"
+    ],
+    "sistema-operativo": "mac-windows",
+    "repositorio": "",
+    "descripcion": "Cómo leer dónde estás en la terminal de Linux (la virgulilla, el $ y el #) y cómo usar ls con una ruta para mirar archivos y carpetas sin moverte, con sus opciones -a, -l y -d.",
+    "serie": "comandos-basicos-de-terminal",
+    "series-relacionadas": "",
+    "parte-anterior": "",
+    "parte-siguiente": "rutas-relativas-y-los-dos-puntos"
+  },
+  {
     "titulo": "Instalar programas de comandos sin sorpresas",
     "slug": "instalar-sin-sorpresas",
     "categoria": "bash-shell",
@@ -224,50 +268,6 @@
     "series-relacionadas": "",
     "parte-anterior": "permisos-en-linux",
     "parte-siguiente": "el-firewall-por-dentro"
-  },
-  {
-    "titulo": "Rutas relativas en Linux: el punto y los dos puntos",
-    "slug": "rutas-relativas-y-los-dos-puntos",
-    "categoria": "bash-shell",
-    "tags": [
-      "datablog",
-      "bash-shell"
-    ],
-    "updated": "2026-10-25",
-    "posts-relacionados": [],
-    "video-youtube": [],
-    "videos-verticales": [
-      "https://www.tiktok.com/@angelgarciadatablog/video/7699287106052558101"
-    ],
-    "sistema-operativo": "mac-windows",
-    "repositorio": "",
-    "descripcion": "Qué significan . y .. en Linux, cómo subir y bajar entre carpetas con rutas cortas (../cusco), cómo explorar paso a paso y cuándo conviene la ruta completa con ~.",
-    "serie": "comandos-basicos-de-linux",
-    "series-relacionadas": "",
-    "parte-anterior": "ls-asomarte-sin-moverte",
-    "parte-siguiente": ""
-  },
-  {
-    "titulo": "ls: asomarte a una carpeta sin moverte",
-    "slug": "ls-asomarte-sin-moverte",
-    "categoria": "bash-shell",
-    "tags": [
-      "datablog",
-      "bash-shell"
-    ],
-    "updated": "2026-10-25",
-    "posts-relacionados": [],
-    "video-youtube": [],
-    "videos-verticales": [
-      "https://www.tiktok.com/@angelgarciadatablog/video/7699286884337421588"
-    ],
-    "sistema-operativo": "mac-windows",
-    "repositorio": "",
-    "descripcion": "Cómo leer dónde estás en la terminal de Linux (la virgulilla, el $ y el #) y cómo usar ls con una ruta para mirar archivos y carpetas sin moverte, con sus opciones -a, -l y -d.",
-    "serie": "comandos-basicos-de-linux",
-    "series-relacionadas": "",
-    "parte-anterior": "",
-    "parte-siguiente": "rutas-relativas-y-los-dos-puntos"
   },
   {
     "titulo": "Nuestra primera petición a una API con Python",
