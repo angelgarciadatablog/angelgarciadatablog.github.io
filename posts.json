@@ -44,6 +44,46 @@
     "parte-siguiente": "rutas-relativas-y-los-dos-puntos"
   },
   {
+    "titulo": "AWS: usuario root y usuarios de IAM",
+    "slug": "root-y-usuarios-iam",
+    "categoria": "aws",
+    "tags": [
+      "datablog",
+      "aws"
+    ],
+    "updated": "2026-11-29",
+    "posts-relacionados": [],
+    "video-youtube": [],
+    "videos-verticales": [],
+    "sistema-operativo": "mac-windows",
+    "repositorio": "",
+    "descripcion": "Diferencia entre root y usuario de IAM en AWS, qué asegurar primero como root y cómo crear tu usuario de todos los días.",
+    "serie": "aws-desde-cero",
+    "series-relacionadas": "",
+    "parte-anterior": "tu-cuenta-de-aws",
+    "parte-siguiente": ""
+  },
+  {
+    "titulo": "AWS desde cero: qué es, cómo crear tu cuenta y cómo cobra",
+    "slug": "tu-cuenta-de-aws",
+    "categoria": "aws",
+    "tags": [
+      "datablog",
+      "aws"
+    ],
+    "updated": "2026-11-29",
+    "posts-relacionados": [],
+    "video-youtube": [],
+    "videos-verticales": [],
+    "sistema-operativo": "mac-windows",
+    "repositorio": "",
+    "descripcion": "Qué es AWS, cómo crear una cuenta de práctica, en qué se diferencia de la de una empresa y cómo cobra AWS, explicado desde cero.",
+    "serie": "aws-desde-cero",
+    "series-relacionadas": "",
+    "parte-anterior": "",
+    "parte-siguiente": "root-y-usuarios-iam"
+  },
+  {
     "titulo": "LocalSend: qué es y cómo instalarlo",
     "slug": "localsend-pasar-archivos-sin-cables",
     "categoria": "herramientas",

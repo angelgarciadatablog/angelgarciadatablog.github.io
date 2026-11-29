@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS desde cero: qué es, cómo crear tu cuenta y cómo cobra · Angel García</title>
+  <meta name="description" content="Qué es AWS, cómo crear una cuenta de práctica, en qué se diferencia de la de una empresa y cómo cobra AWS, explicado desde cero." />
+  <link rel="canonical" href="https://www.angelgarciadatablog.com/tu-cuenta-de-aws/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AWS desde cero: qué es, cómo crear tu cuenta y cómo cobra" />
+  <meta property="og:description" content="Qué es AWS, cómo crear una cuenta de práctica, en qué se diferencia de la de una empresa y cómo cobra AWS, explicado desde cero." />
+  <meta property="og:url" content="https://www.angelgarciadatablog.com/tu-cuenta-de-aws/" />
+  <meta property="og:image" content="https://www.angelgarciadatablog.com/assets/generico_og_banner_all_post.png" />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css?v=4" />
+  <link rel="stylesheet" href="/assets/post.css?v=4" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script>
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({"titulo": "AWS desde cero: qué es, cómo crear tu cuenta y cómo cobra", "categoria": "aws", "serie": "aws-desde-cero", "series_relacionadas": "", "slug": "tu-cuenta-de-aws", "sistema_operativo": "mac-windows", "fecha_publicacion": "2026-11-29", "video_youtube": [], "videos_verticales": []});
+</script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KDXJ37SD');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KDXJ37SD"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav class="topnav">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="menu-btn" onclick="abrirSidebar()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="topnav-logo" href="/">Angel García</a>
+  </div>
+  <div class="topnav-links">
+    <a href="/">Inicio</a>
+    <div class="topnav-cursos">
+      <button type="button" class="topnav-cursos-btn" aria-expanded="false" aria-haspopup="true">Cursos<span class="topnav-chev"></span></button>
+      <div class="topnav-cursos-menu">
+        <a href="/curso-sql/">SQL desde cero<span>Gratis · 12 bloques</span></a>
+      </div>
+    </div>
+    <!-- Portafolio oculto hasta tener casos publicados: <a href="/portafolio">Portafolio</a> -->
+    <a href="https://www.youtube.com/@angelgarciadatablog" target="_blank">YouTube</a>
+    <a href="https://www.linkedin.com/in/angelgarciachanga/" target="_blank">LinkedIn</a>
+  </div>
+</nav>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="cerrarSidebar()"></div>
+
+<!-- SIDEBAR FIJO -->
+<aside id="sidebar">
+  <div class="search-box">
+    <input type="text" placeholder="Buscar..." oninput="filtrarSidebar(this.value)" />
+  </div>
+  <nav id="sidebarNav"></nav>
+</aside>
+
+<!-- LAYOUT POST -->
+<div class="post-layout">
+
+  <article class="post-content">
+    <a class="post-volver" href="/?cat=aws">← Volver a AWS</a>
+    <div class="post-meta">
+      <div class="post-meta-chips">
+        <span class="post-categoria">aws</span>
+        <span class="post-so">Mac & Windows</span>
+      </div>
+    </div>
+    <h1 class="post-titulo">AWS desde cero: qué es, cómo crear tu cuenta y cómo cobra</h1>
+    <div class="post-tags-row">
+      <div class="post-tags"><span class="post-tag">datablog</span> <span class="post-tag">aws</span></div>
+      <span class="post-updated">Actualizado: 2026-11-29</span>
+      <button class="btn-descargar" onclick="descargarPDF()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PDF
+      </button>
+    </div>
+    <hr class="post-divider" />
+    
+    
+    <div class="post-body" id="post-body"><h2>1. Qué es AWS</h2>
+<p>AWS (Amazon Web Services) es la nube de Amazon: en lugar de comprar computadoras, discos o bases de datos, los alquilas por internet y pagas por lo que usas.</p>
+<p>Cada cosa que AWS te alquila se llama <strong>servicio</strong>. Hay cientos.</p>
+<table>
+<thead>
+<tr>
+<th>Necesitas</th>
+<th>Un servicio para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Archivos</td>
+<td>Guardarlos</td>
+</tr>
+<tr>
+<td>Cómputo</td>
+<td>Encender una computadora</td>
+</tr>
+<tr>
+<td>Datos</td>
+<td>Tener una base de datos</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Cómo crear una cuenta de práctica</h2>
+<p>Así fue el registro de mi cuenta de prueba, el 11 de noviembre de 2026.</p>
+<ol>
+<li>En <a href="https://aws.amazon.com/es/">aws.amazon.com/es</a>, arriba a la derecha, botón <strong>Crear cuenta</strong>.</li>
+<li>La pantalla de registro anuncia hasta US$200 en créditos para la mayoría de clientes nuevos: US$100 al empezar y hasta US$100 más completando actividades.</li>
+<li>Puedes registrarte con un correo o con tu cuenta de Google, GitHub, Apple o Amazon. Yo usé Google.</li>
+<li>Con eso se crea tu identidad en AWS: el <strong>AWS Builder ID</strong>.</li>
+<li>Me pidió algunos datos personales, como la dirección y el teléfono. No me pidió tarjeta; según AWS, en algunos casos puede pedir un medio de pago.</li>
+<li>La bienvenida tiene tres pasos. El primero invita a <strong>conectar tu agente</strong> de inteligencia artificial; el último pregunta qué quieres crear, e incluye la opción <strong>Solo estoy explorando</strong>.</li>
+<li>Al final llegas a la <strong>consola</strong>: la página web desde donde manejas tu cuenta. La mía empezó con US$100 de crédito y 182 días por delante.</li>
+</ol>
+<h3>Las pantallas del registro</h3>
+<p><img alt="Portada de AWS con el botón Crear cuenta arriba a la derecha" src="https://www.angelgarciadatablog.com/imagenes/blog/tu-cuenta-de-aws/portada-boton-crear-cuenta.png" /></p>
+<p><img alt="Pantalla Sign up for AWS con los créditos y las opciones de registro" src="https://www.angelgarciadatablog.com/imagenes/blog/tu-cuenta-de-aws/registro-sign-up-for-aws.png" /></p>
+<p><img alt="Primer paso de la bienvenida: comience por conectar su agente" src="https://www.angelgarciadatablog.com/imagenes/blog/tu-cuenta-de-aws/bienvenida-conectar-agente.png" /></p>
+<p><img alt="Tercer paso de la bienvenida: qué desea crear" src="https://www.angelgarciadatablog.com/imagenes/blog/tu-cuenta-de-aws/bienvenida-que-desea-crear.png" /></p>
+<p><img alt="Consola de AWS: costo y uso con 100 dólares de crédito y 182 días" src="https://www.angelgarciadatablog.com/imagenes/blog/tu-cuenta-de-aws/consola-costo-y-uso.png" /></p>
+<h2>3. Tu cuenta y la de una empresa</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Tu cuenta de práctica</th>
+<th>Una empresa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quién la crea</td>
+<td>Tú</td>
+<td>El área de TI</td>
+</tr>
+<tr>
+<td>Con qué datos</td>
+<td>Tu correo y tu teléfono</td>
+<td>Un correo de grupo y un teléfono de la empresa</td>
+</tr>
+<tr>
+<td>Cuántas</td>
+<td>Una</td>
+<td>AWS recomienda varias</td>
+</tr>
+</tbody>
+</table>
+<p>Un ejemplo de cómo se separan:</p>
+<table>
+<thead>
+<tr>
+<th>Cuenta</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Producción</td>
+<td>Lo que ya usan los clientes</td>
+</tr>
+<tr>
+<td>Desarrollo</td>
+<td>Construir cosas nuevas</td>
+</tr>
+<tr>
+<td>Pruebas</td>
+<td>Probar</td>
+</tr>
+</tbody>
+</table>
+<p><strong>AWS Organizations</strong> las agrupa: una cuenta principal administra y paga, y las demás cuelgan de ella. Separarlas limita el impacto: lo que se rompe en pruebas no afecta a producción.</p>
+<h3>Cómo entra un empleado a tantas cuentas</h3>
+<p>Con <strong>IAM Identity Center</strong>, el empleado entra a un portal y ve las cuentas que le asignaron, cada una con sus permisos. Elige una y entra con un acceso temporal, que vence solo.</p>
+<p>Tu cuenta de práctica es el punto de partida; así no se ve AWS dentro de una empresa grande.</p>
+<h2>4. Cómo cobra AWS</h2>
+<p>Pagas por lo que usas, sin mensualidad fija ni contrato largo. Si dejas de usar algo, deja de cobrarte ese uso.</p>
+<h3>Tres formas principales</h3>
+<table>
+<thead>
+<tr>
+<th>Forma</th>
+<th>Qué se cobra</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tiempo encendido</td>
+<td>El tiempo que algo está prendido, lo uses o no</td>
+<td>Una computadora, por hora o por segundo</td>
+</tr>
+<tr>
+<td>Lo que guardas</td>
+<td>Cuánto pesa y cuánto tiempo lo dejas</td>
+<td>Archivos</td>
+</tr>
+<tr>
+<td>Lo que sale</td>
+<td>Datos que salen de AWS hacia internet</td>
+<td>Alguien descarga un archivo tuyo</td>
+</tr>
+</tbody>
+</table>
+<p>Subir datos a AWS casi siempre es gratis.</p>
+<p>Hay otros cobros, como cada pedido que le haces a un servicio o una dirección de internet fija. Antes de usar una herramienta, revisa su página de precios.</p>
+<h3>La factura</h3>
+<ol>
+<li>A fin de mes, AWS suma todo.</li>
+<li>Si tienes créditos, primero se descuentan de ahí.</li>
+<li>A las personas y empresas pequeñas se les cobra automáticamente a la tarjeta.</li>
+</ol>
+<p>La regla de oro: lo que no estás usando, apágalo. Y revisa tu factura seguido, porque apagar algo no siempre detiene todos sus cobros.</p>
+<h2>5. Recursos</h2>
+<ol>
+<li><a href="https://aws.amazon.com/resources/create-account/">AWS: cómo crear una cuenta</a></li>
+<li><a href="https://docs.aws.amazon.com/accounts/latest/reference/sign-up-for-aws.html">AWS: Sign up for AWS</a></li>
+<li><a href="https://aws.amazon.com/free/faqs/">AWS Free Tier: preguntas frecuentes</a></li>
+<li><a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html">AWS Organizations: conceptos</a></li>
+<li><a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html">IAM Identity Center</a> y sus <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html">conjuntos de permisos</a></li>
+<li><a href="https://aws.amazon.com/pricing/">Precios de AWS</a>, <a href="https://aws.amazon.com/ec2/pricing/on-demand/">EC2</a> y <a href="https://aws.amazon.com/s3/pricing/">S3</a></li>
+<li><a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html">AWS Billing</a></li>
+</ol></div>
+    
+    <nav class="post-nav">
+      
+      <a class="nav-siguiente" href="/root-y-usuarios-iam"><span class="nav-label">Siguiente en la serie →</span><span class="nav-titulo">AWS: usuario root y usuarios de IAM</span></a>
+    </nav>
+  </article>
+
+  <!-- TOC DERECHO -->
+  <aside class="sidebar-der">
+    <div class="sidebar-section-title">En esta página</div>
+    <nav class="toc-lista" id="toc"></nav>
+  </aside>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>const CURRENT_SLUG = 'tu-cuenta-de-aws';</script>
+<script src="/assets/sidebar.js?v=7"></script>
+<script src="/assets/post.js?v=2"></script>
+
+</body>
+</html>

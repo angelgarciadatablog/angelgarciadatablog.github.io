@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS: usuario root y usuarios de IAM · Angel García</title>
+  <meta name="description" content="Diferencia entre root y usuario de IAM en AWS, qué asegurar primero como root y cómo crear tu usuario de todos los días." />
+  <link rel="canonical" href="https://www.angelgarciadatablog.com/root-y-usuarios-iam/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AWS: usuario root y usuarios de IAM" />
+  <meta property="og:description" content="Diferencia entre root y usuario de IAM en AWS, qué asegurar primero como root y cómo crear tu usuario de todos los días." />
+  <meta property="og:url" content="https://www.angelgarciadatablog.com/root-y-usuarios-iam/" />
+  <meta property="og:image" content="https://www.angelgarciadatablog.com/assets/generico_og_banner_all_post.png" />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css?v=4" />
+  <link rel="stylesheet" href="/assets/post.css?v=4" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script>
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({"titulo": "AWS: usuario root y usuarios de IAM", "categoria": "aws", "serie": "aws-desde-cero", "series_relacionadas": "", "slug": "root-y-usuarios-iam", "sistema_operativo": "mac-windows", "fecha_publicacion": "2026-11-29", "video_youtube": [], "videos_verticales": []});
+</script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KDXJ37SD');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KDXJ37SD"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav class="topnav">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="menu-btn" onclick="abrirSidebar()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="topnav-logo" href="/">Angel García</a>
+  </div>
+  <div class="topnav-links">
+    <a href="/">Inicio</a>
+    <div class="topnav-cursos">
+      <button type="button" class="topnav-cursos-btn" aria-expanded="false" aria-haspopup="true">Cursos<span class="topnav-chev"></span></button>
+      <div class="topnav-cursos-menu">
+        <a href="/curso-sql/">SQL desde cero<span>Gratis · 12 bloques</span></a>
+      </div>
+    </div>
+    <!-- Portafolio oculto hasta tener casos publicados: <a href="/portafolio">Portafolio</a> -->
+    <a href="https://www.youtube.com/@angelgarciadatablog" target="_blank">YouTube</a>
+    <a href="https://www.linkedin.com/in/angelgarciachanga/" target="_blank">LinkedIn</a>
+  </div>
+</nav>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="cerrarSidebar()"></div>
+
+<!-- SIDEBAR FIJO -->
+<aside id="sidebar">
+  <div class="search-box">
+    <input type="text" placeholder="Buscar..." oninput="filtrarSidebar(this.value)" />
+  </div>
+  <nav id="sidebarNav"></nav>
+</aside>
+
+<!-- LAYOUT POST -->
+<div class="post-layout">
+
+  <article class="post-content">
+    <a class="post-volver" href="/?cat=aws">← Volver a AWS</a>
+    <div class="post-meta">
+      <div class="post-meta-chips">
+        <span class="post-categoria">aws</span>
+        <span class="post-so">Mac & Windows</span>
+      </div>
+    </div>
+    <h1 class="post-titulo">AWS: usuario root y usuarios de IAM</h1>
+    <div class="post-tags-row">
+      <div class="post-tags"><span class="post-tag">datablog</span> <span class="post-tag">aws</span></div>
+      <span class="post-updated">Actualizado: 2026-11-29</span>
+      <button class="btn-descargar" onclick="descargarPDF()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PDF
+      </button>
+    </div>
+    <hr class="post-divider" />
+    
+    
+    <div class="post-body" id="post-body"><h2>1. Las dos formas de entrar</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Root</th>
+<th>Usuario de IAM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quién es</td>
+<td>El dueño de la cuenta</td>
+<td>Un usuario creado dentro de la cuenta</td>
+</tr>
+<tr>
+<td>Qué puede hacer</td>
+<td>Todo, incluso cerrar la cuenta</td>
+<td>Solo lo que sus permisos le permiten</td>
+</tr>
+<tr>
+<td>Qué te pide</td>
+<td>Correo y contraseña</td>
+<td>ID o alias de la cuenta, usuario y contraseña</td>
+</tr>
+<tr>
+<td>Arriba a la derecha ves</td>
+<td>El nombre de la cuenta</td>
+<td>Tu nombre de usuario</td>
+</tr>
+<tr>
+<td>Para qué usarlo</td>
+<td>Tareas importantes que necesitan acceso total</td>
+<td>El trabajo del día a día</td>
+</tr>
+</tbody>
+</table>
+<p>Si activaste el doble factor, también te lo pide.</p>
+<p><img alt="Pantalla Sign In de AWS: elegir entre usuario root y usuario de IAM" src="https://www.angelgarciadatablog.com/imagenes/blog/root-y-usuarios-iam/entrada-root-o-usuario-iam.png" /></p>
+<p><img alt="Formulario de entrada de un usuario de IAM: ID o alias de la cuenta, usuario y contraseña" src="https://www.angelgarciadatablog.com/imagenes/blog/root-y-usuarios-iam/entrada-usuario-iam.png" /></p>
+<h3>Por qué el usuario de IAM pide el ID</h3>
+<p>En una cuenta puede haber muchos usuarios, y cada uno vive dentro de ella. Con el ID (12 números) o el alias, AWS sabe en qué cuenta buscarte.</p>
+<h3>Lo que creas es de la cuenta</h3>
+<p>Los recursos no le pertenecen al usuario que los creó. Otro usuario con los mismos permisos ve lo mismo.</p>
+<h2>2. Lo primero que haces como root</h2>
+<h3>Doble factor</h3>
+<p>Además de la contraseña, pide una segunda prueba. Al entrar, AWS me avisó que registrarlo sería obligatorio en 14 días. AWS recomienda una <strong>passkey</strong> o una llave de seguridad porque protegen mejor contra páginas falsas; una passkey puede usar tu huella digital.</p>
+<p><img alt="Aviso de AWS para registrar el doble factor de root, con las opciones passkey o app autenticadora" src="https://www.angelgarciadatablog.com/imagenes/blog/root-y-usuarios-iam/mfa-root-obligatorio.png" /></p>
+<h3>Claves de acceso</h3>
+<p>Son llaves para usar AWS sin entrar a la página web. Root no debería tener ninguna: revisa que estén en cero.</p>
+<h3>Acceso a la facturación</h3>
+<p>Por defecto, solo root ve cuánto gastas. Desde root se activa el acceso de IAM a la facturación. Activarlo no basta: cada usuario necesita además permiso, como el de administrador.</p>
+<h3>Datos de contacto</h3>
+<p>Ahí te escribe AWS si necesita avisarte algo importante. En una empresa se agregan contactos para facturación, operaciones y seguridad.</p>
+<h3>Un segundo dispositivo</h3>
+<p>Puedes registrar hasta ocho dispositivos de doble factor. Si pierdes el único de root, recuperar el acceso exige verificar tu correo y tu teléfono.</p>
+<h2>3. Tu usuario de todos los días</h2>
+<p>No conviene usar root a diario. AWS recomienda un usuario con permisos de administrador para ese trabajo.</p>
+<p><strong>IAM</strong> es la herramienta de AWS donde se crean los usuarios y se les dan permisos.</p>
+<ol>
+<li>Como root, crea un usuario en IAM, con acceso a la consola y su propia contraseña.</li>
+<li>Crea un grupo y dale el permiso <strong>AdministratorAccess</strong>.</li>
+<li>Agrega tu usuario al grupo.</li>
+<li>Cierra la sesión de root y entra con el usuario nuevo.</li>
+<li>Actívale el doble factor; también puedes usar una passkey.</li>
+</ol>
+<p>Administrador es un permiso muy grande. Cada persona y cada programa debería tener solo lo que necesita. Además, para las personas, AWS recomienda accesos temporales en lugar de usuarios como este; para practicar, empiezo con un usuario de IAM.</p>
+<h2>4. El alias de la cuenta</h2>
+<p>El alias es un nombre que puedes usar en lugar de los 12 números. Es de la cuenta, no de un usuario.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Enlace de inicio de sesión (datos de ejemplo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Con el ID</td>
+<td><code>https://123456789012.signin.aws.amazon.com/console/</code></td>
+</tr>
+<tr>
+<td>Con el alias</td>
+<td><code>https://mi-practica.signin.aws.amazon.com/console/</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Regla</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Formato</td>
+<td>Minúsculas, números y guiones</td>
+</tr>
+<tr>
+<td>Disponibilidad</td>
+<td>No puede estar tomado</td>
+</tr>
+<tr>
+<td>Cuántos</td>
+<td>Uno por cuenta</td>
+</tr>
+<tr>
+<td>El enlace con el ID</td>
+<td>Sigue funcionando</td>
+</tr>
+<tr>
+<td>Si lo cambias</td>
+<td>El enlace con el alias anterior deja de funcionar</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Recursos</h2>
+<ol>
+<li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html">Buenas prácticas del usuario root</a></li>
+<li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html">Buenas prácticas de IAM</a></li>
+<li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html">Doble factor en IAM</a> y <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_lost-or-broken.html">cómo recuperar el acceso</a></li>
+<li><a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html">Control de acceso a la facturación</a></li>
+<li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/console_account-alias.html">Alias de la cuenta</a></li>
+</ol></div>
+    
+    <nav class="post-nav">
+      <a class="nav-anterior" href="/tu-cuenta-de-aws"><span class="nav-label">← Anterior en la serie</span><span class="nav-titulo">AWS desde cero: qué es, cómo crear tu cuenta y cómo cobra</span></a>
+      
+    </nav>
+  </article>
+
+  <!-- TOC DERECHO -->
+  <aside class="sidebar-der">
+    <div class="sidebar-section-title">En esta página</div>
+    <nav class="toc-lista" id="toc"></nav>
+  </aside>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>const CURRENT_SLUG = 'root-y-usuarios-iam';</script>
+<script src="/assets/sidebar.js?v=7"></script>
+<script src="/assets/post.js?v=2"></script>
+
+</body>
+</html>
