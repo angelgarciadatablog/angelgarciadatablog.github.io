@@ -4,6 +4,14 @@
     <loc>https://www.angelgarciadatablog.com/</loc>
   </url>
   <url>
+    <loc>https://www.angelgarciadatablog.com/autenticacion-oauth-spotify/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://www.angelgarciadatablog.com/primera-peticion-a-una-api/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
     <loc>https://www.angelgarciadatablog.com/rutas-relativas-y-los-dos-puntos/</loc>
     <lastmod>2026-11-29</lastmod>
   </url>
@@ -62,10 +70,6 @@
   <url>
     <loc>https://www.angelgarciadatablog.com/que-es-un-firewall/</loc>
     <lastmod>2026-10-28</lastmod>
-  </url>
-  <url>
-    <loc>https://www.angelgarciadatablog.com/primera-peticion-a-una-api/</loc>
-    <lastmod>2026-10-25</lastmod>
   </url>
   <url>
     <loc>https://www.angelgarciadatablog.com/anatomia-de-una-peticion-http/</loc>

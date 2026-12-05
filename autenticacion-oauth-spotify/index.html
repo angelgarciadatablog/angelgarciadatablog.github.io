@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tus datos de Spotify: autenticación con OAuth en Python · Angel García</title>
+  <meta name="description" content="Cómo sacar tus canciones más escuchadas de la API de Spotify con Python: crear la aplicación, dar permiso con OAuth 2.0, obtener el access token y el refresh token, y renovarlos." />
+  <link rel="canonical" href="https://www.angelgarciadatablog.com/autenticacion-oauth-spotify/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Tus datos de Spotify: autenticación con OAuth en Python" />
+  <meta property="og:description" content="Cómo sacar tus canciones más escuchadas de la API de Spotify con Python: crear la aplicación, dar permiso con OAuth 2.0, obtener el access token y el refresh token, y renovarlos." />
+  <meta property="og:url" content="https://www.angelgarciadatablog.com/autenticacion-oauth-spotify/" />
+  <meta property="og:image" content="https://www.angelgarciadatablog.com/assets/generico_og_banner_all_post.png" />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css?v=4" />
+  <link rel="stylesheet" href="/assets/post.css?v=4" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script>
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({"titulo": "Tus datos de Spotify: autenticación con OAuth en Python", "categoria": "apis", "serie": "apis-para-analistas", "series_relacionadas": "", "slug": "autenticacion-oauth-spotify", "sistema_operativo": "mac", "fecha_publicacion": "2026-12-05", "video_youtube": [], "videos_verticales": ["https://www.tiktok.com/@angelgarciadatablog/video/7715406956575460628", "https://www.tiktok.com/@angelgarciadatablog/video/7715407728260287764", "https://www.tiktok.com/@angelgarciadatablog/video/7715408386132675860", "https://www.tiktok.com/@angelgarciadatablog/video/7715409303338749205", "https://www.tiktok.com/@angelgarciadatablog/video/7715410069600570625"]});
+</script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KDXJ37SD');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KDXJ37SD"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav class="topnav">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="menu-btn" onclick="abrirSidebar()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="topnav-logo" href="/">Angel García</a>
+  </div>
+  <div class="topnav-links">
+    <a href="/">Inicio</a>
+    <div class="topnav-cursos">
+      <button type="button" class="topnav-cursos-btn" aria-expanded="false" aria-haspopup="true">Cursos<span class="topnav-chev"></span></button>
+      <div class="topnav-cursos-menu">
+        <a href="/curso-sql/">SQL desde cero<span>Gratis · 12 bloques</span></a>
+      </div>
+    </div>
+    <!-- Portafolio oculto hasta tener casos publicados: <a href="/portafolio">Portafolio</a> -->
+    <a href="https://www.youtube.com/@angelgarciadatablog" target="_blank">YouTube</a>
+    <a href="https://www.linkedin.com/in/angelgarciachanga/" target="_blank">LinkedIn</a>
+  </div>
+</nav>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="cerrarSidebar()"></div>
+
+<!-- SIDEBAR FIJO -->
+<aside id="sidebar">
+  <div class="search-box">
+    <input type="text" placeholder="Buscar..." oninput="filtrarSidebar(this.value)" />
+  </div>
+  <nav id="sidebarNav"></nav>
+</aside>
+
+<!-- LAYOUT POST -->
+<div class="post-layout">
+
+  <article class="post-content">
+    <a class="post-volver" href="/?cat=apis">← Volver a APIs</a>
+    <div class="post-meta">
+      <div class="post-meta-chips">
+        <span class="post-categoria">apis</span>
+        <span class="post-so">Mac</span>
+      </div>
+    </div>
+    <h1 class="post-titulo">Tus datos de Spotify: autenticación con OAuth en Python</h1>
+    <div class="post-tags-row">
+      <div class="post-tags"><span class="post-tag">datablog</span> <span class="post-tag">apis</span></div>
+      <span class="post-updated">Actualizado: 2026-12-05</span>
+      <button class="btn-descargar" onclick="descargarPDF()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PDF
+      </button>
+    </div>
+    <hr class="post-divider" />
+    
+<section class="post-shorts" aria-label="Videos cortos">
+  <div class="post-shorts-cabecera">
+    <span class="post-shorts-titulo">En video corto · 5</span>
+    <div class="post-shorts-flechas">
+      <button type="button" class="post-shorts-flecha" data-dir="-1" aria-label="Video anterior">‹</button>
+      <button type="button" class="post-shorts-flecha" data-dir="1" aria-label="Video siguiente">›</button>
+    </div>
+  </div>
+  <div class="post-shorts-pista">
+    <div class="post-short"><iframe src="https://www.tiktok.com/player/v1/7715406956575460628?description=0&amp;music_info=0" loading="lazy" allow="fullscreen" allowfullscreen title="Video corto 1 de 5"></iframe></div>
+    <div class="post-short"><iframe src="https://www.tiktok.com/player/v1/7715407728260287764?description=0&amp;music_info=0" loading="lazy" allow="fullscreen" allowfullscreen title="Video corto 2 de 5"></iframe></div>
+    <div class="post-short"><iframe src="https://www.tiktok.com/player/v1/7715408386132675860?description=0&amp;music_info=0" loading="lazy" allow="fullscreen" allowfullscreen title="Video corto 3 de 5"></iframe></div>
+    <div class="post-short"><iframe src="https://www.tiktok.com/player/v1/7715409303338749205?description=0&amp;music_info=0" loading="lazy" allow="fullscreen" allowfullscreen title="Video corto 4 de 5"></iframe></div>
+    <div class="post-short"><iframe src="https://www.tiktok.com/player/v1/7715410069600570625?description=0&amp;music_info=0" loading="lazy" allow="fullscreen" allowfullscreen title="Video corto 5 de 5"></iframe></div>
+  </div>
+</section>
+    
+    <div class="post-body" id="post-body"><h2>1. Tres formas de llegar a los datos</h2>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>¿Te pregunta quién eres?</th>
+<th>Cómo consigues el acceso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PokeAPI (datos públicos)</td>
+<td>No</td>
+<td>Pides y recibes</td>
+</tr>
+<tr>
+<td>Notion (tus datos)</td>
+<td>Sí</td>
+<td>Creas una integración, marcas permisos y copias el token del panel</td>
+</tr>
+<tr>
+<td>Spotify (tus datos)</td>
+<td>Sí</td>
+<td>El token no se copia del panel: se consigue con <strong>OAuth 2.0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>En Spotify primero creas una <strong>aplicación</strong> en el panel para desarrolladores. No es una app de celular: es un registro que identifica a tu programa. Te entrega un <strong>Client ID</strong> y un <strong>Client Secret</strong>.</p>
+<blockquote>
+<p><strong>Nota:</strong> Client ID + Client Secret ≠ token</p>
+</blockquote>
+<h2>2. El recorrido completo</h2>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Qué entregas</th>
+<th>Qué recibes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Pedir permiso (un enlace)</td>
+<td>Client ID, permiso que pides y Redirect URI</td>
+<td>Código de autorización</td>
+</tr>
+<tr>
+<td>2. Canjear</td>
+<td>Código de autorización, Redirect URI, Client ID y Client Secret</td>
+<td>Access token y refresh token</td>
+</tr>
+<tr>
+<td>3. Pedir tus datos</td>
+<td>Access token</td>
+<td>Tus canciones</td>
+</tr>
+<tr>
+<td>4. Renovar</td>
+<td>Refresh token, Client ID y Client Secret</td>
+<td>Un access token nuevo</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Credencial</th>
+<th>Para qué sirve</th>
+<th>Cuánto dura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Código de autorización</td>
+<td>Solo para canjearlo por los tokens</td>
+<td>Poco, y se usa una sola vez</td>
+</tr>
+<tr>
+<td>Access token</td>
+<td>Pedir tus datos</td>
+<td>1 hora</td>
+</tr>
+<tr>
+<td>Refresh token</td>
+<td>Pedir un access token nuevo</td>
+<td>6 meses desde que aceptaste</td>
+</tr>
+</tbody>
+</table>
+<p>Cuando el refresh token deja de servir, se vuelve al paso 1.</p>
+<p>Este recorrido se llama <strong>OAuth 2.0 con código de autorización</strong>. La misma idea aparece en Google o LinkedIn, cada uno con sus reglas.</p>
+<h2>3. Crear la aplicación</h2>
+<blockquote>
+<p><strong>Nota:</strong> crear la aplicación pide Spotify Premium</p>
+</blockquote>
+<ol>
+<li>Entra a <a href="https://developer.spotify.com/dashboard">developer.spotify.com/dashboard</a>, inicia sesión y pulsa <strong>Create app</strong>.</li>
+</ol>
+<p><img alt="Panel de Spotify for Developers con el botón Create app" src="https://www.angelgarciadatablog.com/imagenes/blog/autenticacion-oauth-spotify/dashboard-create-app.png" /></p>
+<ol>
+<li>Completa el formulario:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App name</td>
+<td><code>mi-primer-analisis</code></td>
+</tr>
+<tr>
+<td>App description</td>
+<td><code>Analizar lo que escucho</code></td>
+</tr>
+<tr>
+<td>Website</td>
+<td>Opcional (no tiene asterisco)</td>
+</tr>
+<tr>
+<td>Redirect URIs</td>
+<td><code>http://127.0.0.1:8888/callback</code> → <strong>Add</strong></td>
+</tr>
+<tr>
+<td>API/SDKs</td>
+<td><strong>Web API</strong></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Formulario para crear la aplicación en Spotify" src="https://www.angelgarciadatablog.com/imagenes/blog/autenticacion-oauth-spotify/formulario-create-app.png" /></p>
+<ol>
+<li>Acepta los términos y pulsa <strong>Save</strong>. En la aplicación creada están el Client ID y el enlace para ver el Client Secret, que no se comparte ni se muestra.</li>
+</ol>
+<p><img alt="Información básica de la aplicación creada, con la Redirect URI" src="https://www.angelgarciadatablog.com/imagenes/blog/autenticacion-oauth-spotify/app-creada-basic-information.png" /></p>
+<h3>La Redirect URI</h3>
+<p>Es la dirección a la que Spotify te devuelve después de que aceptas, con el código de autorización.</p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>http://</code></td>
+<td>Sin <code>s</code>: se permite porque es tu propia computadora</td>
+</tr>
+<tr>
+<td><code>127.0.0.1</code></td>
+<td>Esta misma computadora (<code>localhost</code> no se acepta)</td>
+</tr>
+<tr>
+<td><code>:8888</code></td>
+<td>El puerto donde espera tu script</td>
+</tr>
+<tr>
+<td><code>/callback</code></td>
+<td>La ruta</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Preparar el proyecto y guardar las credenciales</h2>
+<p>En Mac:</p>
+<pre><code class="language-bash">mkdir proyecto-spotify-datos
+cd proyecto-spotify-datos
+python3 -m venv .venv
+source .venv/bin/activate
+pip install requests keyring
+</code></pre>
+<p><code>requests</code> hace las peticiones y <code>keyring</code> guarda las credenciales en el llavero de tu computadora.</p>
+<p>Guarda las dos credenciales, un comando a la vez. La terminal pide el valor: pégalo y presiona Enter (no se ve nada mientras lo pegas).</p>
+<pre><code class="language-bash">keyring set apis-para-analistas spotify-client-id
+keyring set apis-para-analistas spotify-client-secret
+</code></pre>
+<h2>5. Pedir permiso</h2>
+<p>Crea el archivo <code>1_pedir_permiso.py</code>:</p>
+<pre><code class="language-python">&quot;&quot;&quot;Script 1: pedir permiso. Termina cuando tenemos el código y lo dejamos guardado.&quot;&quot;&quot;
+import secrets
+import webbrowser
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import parse_qs, urlencode, urlparse
+
+import keyring
+
+SERVICIO = &quot;apis-para-analistas&quot;
+REDIRECT_URI = &quot;http://127.0.0.1:8888/callback&quot;  # idéntica a la registrada en Spotify
+
+client_id = keyring.get_password(SERVICIO, &quot;spotify-client-id&quot;)
+if client_id is None:
+    raise SystemExit(&quot;Falta guardar el Client ID&quot;)
+
+# ---------- A. Armar el enlace ----------
+state = secrets.token_urlsafe(16)  # texto al azar: debe volver igual
+enlace = &quot;https://accounts.spotify.com/authorize?&quot; + urlencode({
+    &quot;client_id&quot;: client_id,
+    &quot;response_type&quot;: &quot;code&quot;,
+    &quot;redirect_uri&quot;: REDIRECT_URI,
+    &quot;scope&quot;: &quot;user-top-read&quot;,  # solo leer lo que más escuchas
+    &quot;state&quot;: state,
+})
+
+# ---------- B. Preparar quién espera la respuesta ----------
+respuesta = {}
+
+
+class EsperarCodigo(BaseHTTPRequestHandler):
+    def do_GET(self):  # se ejecuta cuando el navegador llega a 127.0.0.1:8888
+        parametros = parse_qs(urlparse(self.path).query)
+        respuesta.update({nombre: valores[0] for nombre, valores in parametros.items()})
+        self.send_response(200)
+        self.send_header(&quot;Content-Type&quot;, &quot;text/html; charset=utf-8&quot;)
+        self.end_headers()
+        self.wfile.write(&quot;Listo, vuelve a la terminal.&quot;.encode())
+
+    def log_message(self, *args):  # evita que el código aparezca en la terminal
+        pass
+
+
+servidor = HTTPServer((&quot;127.0.0.1&quot;, 8888), EsperarCodigo)
+servidor.timeout = 300  # espera como máximo 5 minutos
+
+# ---------- C. Abrir el navegador y esperar ----------
+print(&quot;1. Abro el navegador. Esperando tu respuesta...&quot;)
+webbrowser.open(enlace)
+servidor.handle_request()  # el script se detiene aquí hasta que llegue la visita
+servidor.server_close()
+
+# ---------- D. Revisar lo que llegó ----------
+if respuesta.get(&quot;state&quot;) != state:
+    raise SystemExit(&quot;No llegó una respuesta válida (se acabó el tiempo o el state no coincide)&quot;)
+if &quot;code&quot; not in respuesta:
+    raise SystemExit(f&quot;Spotify no dio permiso: {respuesta.get('error')}&quot;)
+
+keyring.set_password(SERVICIO, &quot;spotify-code&quot;, respuesta[&quot;code&quot;])
+print(&quot;2. Código recibido y guardado (no se muestra).&quot;)
+print(&quot;   Ahora ejecuta el script 2: el código dura poco y sirve una sola vez.&quot;)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Arma el enlace: qué aplicación eres, qué permiso pides (<strong>scope</strong>) y a dónde responder</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Prepara un pequeño servidor en tu computadora que espera la respuesta</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Abre el navegador y espera</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Revisa lo que llegó y guarda el código de autorización en el llavero</td>
+</tr>
+</tbody>
+</table>
+<p>Spotify muestra qué aplicación pide permiso y qué va a poder ver. Léelo antes de aceptar.</p>
+<p><img alt="Pantalla de permiso de Spotify para la aplicación mi-primer-analisis" src="https://www.angelgarciadatablog.com/imagenes/blog/autenticacion-oauth-spotify/pantalla-de-permiso.png" /></p>
+<p>Al aceptar, el navegador vuelve a tu Redirect URI con el código de autorización al final.</p>
+<p><img alt="El navegador vuelve a 127.0.0.1 con el código de autorización en la dirección" src="https://www.angelgarciadatablog.com/imagenes/blog/autenticacion-oauth-spotify/vuelta-a-la-redirect-uri.png" /></p>
+<h2>6. Canjear el código por los tokens</h2>
+<p>Crea <code>2_cambiar_codigo.py</code>:</p>
+<pre><code class="language-python">&quot;&quot;&quot;Script 2: cambiar el código por los tokens. Termina con los dos tokens guardados.&quot;&quot;&quot;
+import keyring
+import requests
+
+SERVICIO = &quot;apis-para-analistas&quot;
+REDIRECT_URI = &quot;http://127.0.0.1:8888/callback&quot;  # la misma del script 1
+
+# ---------- A. Leer lo que necesitamos ----------
+client_id = keyring.get_password(SERVICIO, &quot;spotify-client-id&quot;)
+client_secret = keyring.get_password(SERVICIO, &quot;spotify-client-secret&quot;)
+codigo = keyring.get_password(SERVICIO, &quot;spotify-code&quot;)
+
+if not client_id or not client_secret:
+    raise SystemExit(&quot;Falta guardar el Client ID o el Client Secret&quot;)
+if not codigo:
+    raise SystemExit(&quot;No hay código: ejecuta primero el script 1&quot;)
+
+# ---------- B. La petición: entrego el código y pido los tokens ----------
+respuesta = requests.post(
+    &quot;https://accounts.spotify.com/api/token&quot;,
+    auth=(client_id, client_secret),          # qué app soy, y lo demuestro
+    data={
+        &quot;grant_type&quot;: &quot;authorization_code&quot;,   # &quot;vengo a cambiar un código&quot;
+        &quot;code&quot;: codigo,                       # la persona aceptó
+        &quot;redirect_uri&quot;: REDIRECT_URI,
+    },
+    timeout=30,
+)
+
+# ---------- C. Revisar la respuesta ----------
+print(&quot;Código de estado:&quot;, respuesta.status_code)
+
+if respuesta.status_code != 200:
+    print(&quot;Spotify respondió:&quot;, respuesta.text)  # un error no trae tokens
+    raise SystemExit(&quot;No se obtuvieron los tokens&quot;)
+
+datos = respuesta.json()
+print(&quot;Campos recibidos:&quot;, list(datos.keys()))    # solo los nombres, no los valores
+print(&quot;El access token dura&quot;, datos[&quot;expires_in&quot;], &quot;segundos&quot;)
+print(&quot;Permiso concedido:&quot;, datos[&quot;scope&quot;])
+
+# ---------- D. Guardar los dos tokens y borrar el código usado ----------
+keyring.set_password(SERVICIO, &quot;spotify-access-token&quot;, datos[&quot;access_token&quot;])
+keyring.set_password(SERVICIO, &quot;spotify-refresh-token&quot;, datos[&quot;refresh_token&quot;])
+keyring.delete_password(SERVICIO, &quot;spotify-code&quot;)
+print(&quot;Access token y refresh token guardados. El código ya se usó y se borró.&quot;)
+</code></pre>
+<p>El código de autorización dura poco, así que conviene ejecutar los dos scripts seguidos:</p>
+<pre><code class="language-bash">python 1_pedir_permiso.py &amp;&amp; python 2_cambiar_codigo.py
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Respuesta</th>
+<th>Qué pasó</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>400</code> · <code>Authorization code expired</code></td>
+<td>El código venció: pide uno nuevo y canjéalo enseguida</td>
+</tr>
+<tr>
+<td><code>200</code></td>
+<td>Llegan <code>access_token</code>, <code>token_type</code>, <code>expires_in</code> (3600 segundos), <code>refresh_token</code> y <code>scope</code></td>
+</tr>
+</tbody>
+</table>
+<h2>7. Pedir tus canciones</h2>
+<p>Crea <code>3_pedir_datos.py</code>:</p>
+<pre><code class="language-python">&quot;&quot;&quot;Script 3: pedir mis datos con el access token.&quot;&quot;&quot;
+import keyring
+import requests
+
+token = keyring.get_password(&quot;apis-para-analistas&quot;, &quot;spotify-access-token&quot;)
+if token is None:
+    raise SystemExit(&quot;No hay access token: ejecuta los scripts 1 y 2&quot;)
+
+respuesta = requests.get(
+    &quot;https://api.spotify.com/v1/me/top/tracks&quot;,
+    headers={&quot;Authorization&quot;: f&quot;Bearer {token}&quot;},
+    params={&quot;time_range&quot;: &quot;short_term&quot;, &quot;limit&quot;: 5},  # últimas ~4 semanas, 5 canciones
+    timeout=30,
+)
+
+print(&quot;Código de estado:&quot;, respuesta.status_code)
+
+if respuesta.status_code == 401:
+    raise SystemExit(&quot;El access token no sirve (¿venció?): toca renovarlo&quot;)
+if respuesta.status_code != 200:
+    raise SystemExit(respuesta.text)
+
+for posicion, cancion in enumerate(respuesta.json()[&quot;items&quot;], 1):
+    print(posicion, cancion[&quot;name&quot;], &quot;-&quot;, cancion[&quot;artists&quot;][0][&quot;name&quot;])
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>En esta petición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Método</td>
+<td><code>GET</code></td>
+</tr>
+<tr>
+<td>Dirección</td>
+<td><code>https://api.spotify.com/v1/me/top/tracks</code></td>
+</tr>
+<tr>
+<td>Headers</td>
+<td><code>Authorization: Bearer &lt;access token&gt;</code></td>
+</tr>
+<tr>
+<td>Parámetros</td>
+<td><code>time_range=short_term</code> (últimas 4 semanas, aprox.) y <code>limit=5</code></td>
+</tr>
+</tbody>
+</table>
+<p>No viajan el Client ID, el Client Secret ni el refresh token.</p>
+<h2>8. Renovar el access token</h2>
+<p>Cuando el access token ya no sirve, la API responde <code>401</code>. Crea <code>4_renovar_token.py</code>:</p>
+<pre><code class="language-python">&quot;&quot;&quot;Script 4: usar el refresh token para conseguir un access token nuevo.&quot;&quot;&quot;
+import keyring
+import requests
+
+SERVICIO = &quot;apis-para-analistas&quot;
+
+client_id = keyring.get_password(SERVICIO, &quot;spotify-client-id&quot;)
+client_secret = keyring.get_password(SERVICIO, &quot;spotify-client-secret&quot;)
+refresh_token = keyring.get_password(SERVICIO, &quot;spotify-refresh-token&quot;)
+access_anterior = keyring.get_password(SERVICIO, &quot;spotify-access-token&quot;)
+
+if not client_id or not client_secret or not refresh_token:
+    raise SystemExit(&quot;Faltan credenciales o el refresh token&quot;)
+
+respuesta = requests.post(
+    &quot;https://accounts.spotify.com/api/token&quot;,
+    auth=(client_id, client_secret),
+    data={
+        &quot;grant_type&quot;: &quot;refresh_token&quot;,  # &quot;vengo a renovar&quot;
+        &quot;refresh_token&quot;: refresh_token,
+    },
+    timeout=30,
+)
+
+print(&quot;Código de estado:&quot;, respuesta.status_code)
+
+if respuesta.status_code != 200:
+    print(&quot;Spotify respondió:&quot;, respuesta.text)
+    raise SystemExit(&quot;No se renovó. Si dice invalid_grant, vuelve a los scripts 1 y 2&quot;)
+
+datos = respuesta.json()
+print(&quot;Campos recibidos:&quot;, list(datos.keys()))
+
+keyring.set_password(SERVICIO, &quot;spotify-access-token&quot;, datos[&quot;access_token&quot;])
+print(&quot;¿El access token es distinto al anterior?&quot;, datos[&quot;access_token&quot;] != access_anterior)
+
+if &quot;refresh_token&quot; in datos:
+    keyring.set_password(SERVICIO, &quot;spotify-refresh-token&quot;, datos[&quot;refresh_token&quot;])
+    print(&quot;Llegó un refresh token en la respuesta. ¿Es distinto?&quot;, datos[&quot;refresh_token&quot;] != refresh_token)
+else:
+    print(&quot;No llegó refresh token: se conserva el que ya tenías&quot;)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Canjear</th>
+<th>Renovar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dirección y credenciales</td>
+<td><code>/api/token</code>, con Client ID y Client Secret</td>
+<td>Las mismas</td>
+</tr>
+<tr>
+<td><code>grant_type</code></td>
+<td><code>authorization_code</code></td>
+<td><code>refresh_token</code></td>
+</tr>
+<tr>
+<td>Qué entregas</td>
+<td>Código de autorización y Redirect URI</td>
+<td>Refresh token</td>
+</tr>
+</tbody>
+</table>
+<p>La respuesta puede traer o no un refresh token nuevo. Si no llega, se sigue usando el anterior.</p>
+<h2>9. El script final</h2>
+<p>No hace falta elegir qué script ejecutar: <code>mis_canciones.py</code> junta los pasos y decide solo.</p>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hay access token</td>
+<td>Pide los datos</td>
+</tr>
+<tr>
+<td>La API responde <code>401</code></td>
+<td>Renueva el access token y reintenta una vez</td>
+</tr>
+<tr>
+<td>El refresh token ya no sirve (<code>invalid_grant</code>)</td>
+<td>Vuelve a pedirte permiso</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python">&quot;&quot;&quot;Mis canciones más escuchadas en Spotify. Pide permiso o renueva el token solo cuando hace falta.&quot;&quot;&quot;
+import secrets
+import webbrowser
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import parse_qs, urlencode, urlparse
+
+import keyring
+import requests
+
+SERVICIO = &quot;apis-para-analistas&quot;
+REDIRECT_URI = &quot;http://127.0.0.1:8888/callback&quot;  # idéntica a la registrada en Spotify
+SCOPE = &quot;user-top-read&quot;
+
+
+def leer(nombre):
+    return keyring.get_password(SERVICIO, f&quot;spotify-{nombre}&quot;)
+
+
+def guardar(nombre, valor):
+    keyring.set_password(SERVICIO, f&quot;spotify-{nombre}&quot;, valor)
+
+
+def credenciales():
+    client_id, client_secret = leer(&quot;client-id&quot;), leer(&quot;client-secret&quot;)
+    if not client_id or not client_secret:
+        raise SystemExit(&quot;Falta guardar el Client ID o el Client Secret (ver README)&quot;)
+    return client_id, client_secret
+
+
+# ---------- ① Pedir permiso: devuelve el código ----------
+def pedir_permiso():
+    state = secrets.token_urlsafe(16)
+    llegada = {}
+
+    class EsperarCodigo(BaseHTTPRequestHandler):
+        def do_GET(self):
+            parametros = parse_qs(urlparse(self.path).query)
+            llegada.update({nombre: valores[0] for nombre, valores in parametros.items()})
+            self.send_response(200)
+            self.send_header(&quot;Content-Type&quot;, &quot;text/html; charset=utf-8&quot;)
+            self.end_headers()
+            self.wfile.write(&quot;Listo, vuelve a la terminal.&quot;.encode())
+
+        def log_message(self, *args):  # evita que el código aparezca en la terminal
+            pass
+
+    enlace = &quot;https://accounts.spotify.com/authorize?&quot; + urlencode({
+        &quot;client_id&quot;: credenciales()[0],
+        &quot;response_type&quot;: &quot;code&quot;,
+        &quot;redirect_uri&quot;: REDIRECT_URI,
+        &quot;scope&quot;: SCOPE,
+        &quot;state&quot;: state,
+    })
+    with HTTPServer((&quot;127.0.0.1&quot;, 8888), EsperarCodigo) as servidor:
+        servidor.timeout = 300
+        print(&quot;Necesito tu permiso: abro el navegador...&quot;)
+        webbrowser.open(enlace)
+        servidor.handle_request()
+
+    if llegada.get(&quot;state&quot;) != state:
+        raise SystemExit(&quot;No llegó una respuesta válida (se acabó el tiempo o el state no coincide)&quot;)
+    if &quot;code&quot; not in llegada:
+        raise SystemExit(f&quot;Spotify no dio permiso: {llegada.get('error')}&quot;)
+    return llegada[&quot;code&quot;]  # se usa enseguida: no hace falta guardarlo
+
+
+# ---------- ② y ④ Pedir tokens: sirve para canjear y para renovar ----------
+def pedir_tokens(datos_del_pedido):
+    return requests.post(
+        &quot;https://accounts.spotify.com/api/token&quot;,
+        auth=credenciales(),
+        data=datos_del_pedido,
+        timeout=30,
+    )
+
+
+def guardar_tokens(respuesta):
+    if respuesta.status_code != 200:
+        raise SystemExit(f&quot;No se obtuvo el token: {respuesta.status_code} {respuesta.text}&quot;)
+    datos = respuesta.json()
+    if &quot;refresh_token&quot; in datos:  # al renovar puede no venir: se conserva el anterior
+        guardar(&quot;refresh-token&quot;, datos[&quot;refresh_token&quot;])
+    guardar(&quot;access-token&quot;, datos[&quot;access_token&quot;])
+    return datos[&quot;access_token&quot;]
+
+
+def autorizar():
+    return guardar_tokens(pedir_tokens({
+        &quot;grant_type&quot;: &quot;authorization_code&quot;,
+        &quot;code&quot;: pedir_permiso(),
+        &quot;redirect_uri&quot;: REDIRECT_URI,
+    }))
+
+
+def conseguir_token_nuevo():
+    &quot;&quot;&quot;Renueva si se puede; si no hay permiso que sirva, lo pide de nuevo.&quot;&quot;&quot;
+    refresh_token = leer(&quot;refresh-token&quot;)
+    if refresh_token:
+        respuesta = pedir_tokens({&quot;grant_type&quot;: &quot;refresh_token&quot;, &quot;refresh_token&quot;: refresh_token})
+        if not (respuesta.status_code == 400 and respuesta.json().get(&quot;error&quot;) == &quot;invalid_grant&quot;):
+            print(&quot;Renuevo el access token...&quot;)
+            return guardar_tokens(respuesta)
+        print(&quot;El refresh token ya no sirve.&quot;)
+    return autorizar()
+
+
+# ---------- ③ Pedir los datos ----------
+def pedir_canciones(token):
+    return requests.get(
+        &quot;https://api.spotify.com/v1/me/top/tracks&quot;,
+        headers={&quot;Authorization&quot;: f&quot;Bearer {token}&quot;},
+        params={&quot;time_range&quot;: &quot;short_term&quot;, &quot;limit&quot;: 5},
+        timeout=30,
+    )
+
+
+def main():
+    token = leer(&quot;access-token&quot;) or conseguir_token_nuevo()
+    respuesta = pedir_canciones(token)
+
+    if respuesta.status_code == 401:  # el token guardado no sirve: uno nuevo y un reintento
+        respuesta = pedir_canciones(conseguir_token_nuevo())
+
+    if respuesta.status_code != 200:
+        raise SystemExit(f&quot;Error {respuesta.status_code}: {respuesta.text}&quot;)
+
+    for posicion, cancion in enumerate(respuesta.json()[&quot;items&quot;], 1):
+        print(posicion, cancion[&quot;name&quot;], &quot;-&quot;, cancion[&quot;artists&quot;][0][&quot;name&quot;])
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<pre><code class="language-bash">python mis_canciones.py
+</code></pre>
+<p>Para probar la renovación, reemplaza el access token por uno falso y ejecuta el script:</p>
+<pre><code class="language-bash">keyring set apis-para-analistas spotify-access-token   # pega: 333333
+python mis_canciones.py
+</code></pre>
+<blockquote>
+<p><strong>Nota:</strong> esto sirve para aprender, no está listo para producción</p>
+</blockquote>
+<h2>10. Recursos</h2>
+<ol>
+<li><a href="https://developer.spotify.com/documentation/web-api/tutorials/code-flow">Spotify: Authorization Code Flow</a></li>
+<li><a href="https://developer.spotify.com/documentation/web-api/concepts/redirect_uri">Spotify: Redirect URIs</a></li>
+<li><a href="https://developer.spotify.com/documentation/web-api/reference/get-users-top-artists-and-tracks">Spotify: Get User's Top Items</a></li>
+<li><a href="https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide">Spotify: guía de cambios de febrero de 2026</a></li>
+<li><a href="https://developer.spotify.com/blog/2026-06-18-refresh-token-expiration">Spotify: caducidad del refresh token</a></li>
+<li><a href="https://pypi.org/project/keyring/">keyring (PyPI)</a></li>
+</ol></div>
+    
+    <nav class="post-nav">
+      <a class="nav-anterior" href="/primera-peticion-a-una-api"><span class="nav-label">← Anterior en la serie</span><span class="nav-titulo">Nuestra primera petición a una API con Python</span></a>
+      
+    </nav>
+  </article>
+
+  <!-- TOC DERECHO -->
+  <aside class="sidebar-der">
+    <div class="sidebar-section-title">En esta página</div>
+    <nav class="toc-lista" id="toc"></nav>
+  </aside>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>const CURRENT_SLUG = 'autenticacion-oauth-spotify';</script>
+<script src="/assets/sidebar.js?v=7"></script>
+<script src="/assets/post.js?v=2"></script>
+
+</body>
+</html>

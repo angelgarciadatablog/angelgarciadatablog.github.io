@@ -1,5 +1,55 @@
 [
   {
+    "titulo": "Tus datos de Spotify: autenticación con OAuth en Python",
+    "slug": "autenticacion-oauth-spotify",
+    "categoria": "apis",
+    "tags": [
+      "datablog",
+      "apis"
+    ],
+    "updated": "2026-12-05",
+    "posts-relacionados": [],
+    "video-youtube": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7715406956575460628",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7715407728260287764",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7715408386132675860",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7715409303338749205",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7715410069600570625"
+    ],
+    "sistema-operativo": "mac",
+    "repositorio": "",
+    "descripcion": "Cómo sacar tus canciones más escuchadas de la API de Spotify con Python: crear la aplicación, dar permiso con OAuth 2.0, obtener el access token y el refresh token, y renovarlos.",
+    "serie": "apis-para-analistas",
+    "series-relacionadas": "",
+    "parte-anterior": "primera-peticion-a-una-api",
+    "parte-siguiente": ""
+  },
+  {
+    "titulo": "Nuestra primera petición a una API con Python",
+    "slug": "primera-peticion-a-una-api",
+    "categoria": "apis",
+    "tags": [
+      "datablog",
+      "apis"
+    ],
+    "updated": "2026-12-05",
+    "posts-relacionados": [],
+    "video-youtube": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7699379607102934292",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7699380043545546004",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7699380485109124373"
+    ],
+    "sistema-operativo": "mac-windows",
+    "repositorio": "",
+    "descripcion": "La primera petición a una API desde Python con requests (PokeAPI): cómo abrir la respuesta en orden, explorar un JSON enorme por niveles, las credenciales que piden Notion, Spotify y TikTok, y dónde viaja el token.",
+    "serie": "apis-para-analistas",
+    "series-relacionadas": "",
+    "parte-anterior": "anatomia-de-una-peticion-http",
+    "parte-siguiente": "autenticacion-oauth-spotify"
+  },
+  {
     "titulo": "Rutas relativas en Linux: el punto y los dos puntos",
     "slug": "rutas-relativas-y-los-dos-puntos",
     "categoria": "bash-shell",
@@ -356,30 +406,6 @@
     "series-relacionadas": "",
     "parte-anterior": "permisos-en-linux",
     "parte-siguiente": "el-firewall-por-dentro"
-  },
-  {
-    "titulo": "Nuestra primera petición a una API con Python",
-    "slug": "primera-peticion-a-una-api",
-    "categoria": "apis",
-    "tags": [
-      "datablog",
-      "apis"
-    ],
-    "updated": "2026-10-25",
-    "posts-relacionados": [],
-    "video-youtube": [],
-    "videos-verticales": [
-      "https://www.tiktok.com/@angelgarciadatablog/video/7699379607102934292",
-      "https://www.tiktok.com/@angelgarciadatablog/video/7699380043545546004",
-      "https://www.tiktok.com/@angelgarciadatablog/video/7699380485109124373"
-    ],
-    "sistema-operativo": "mac-windows",
-    "repositorio": "",
-    "descripcion": "La primera petición a una API desde Python con requests (PokeAPI): cómo abrir la respuesta en orden, explorar un JSON enorme por niveles, las credenciales que piden Notion, Spotify y TikTok, y dónde viaja el token.",
-    "serie": "apis-para-analistas",
-    "series-relacionadas": "",
-    "parte-anterior": "anatomia-de-una-peticion-http",
-    "parte-siguiente": ""
   },
   {
     "titulo": "Anatomía de una petición HTTP",
