@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El path por dentro: cómo se arma, cómo se ordena y dónde va cada cosa · Angel García</title>
+  <meta name="description" content="Cómo se arma el path cada vez que abres la terminal, qué pasa si a una instrucción le falta $PATH, cómo cambiar el orden de las carpetas y qué va en .zprofile y qué en .zshrc." />
+  <link rel="canonical" href="https://www.angelgarciadatablog.com/el-path-por-dentro/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="El path por dentro: cómo se arma, cómo se ordena y dónde va cada cosa" />
+  <meta property="og:description" content="Cómo se arma el path cada vez que abres la terminal, qué pasa si a una instrucción le falta $PATH, cómo cambiar el orden de las carpetas y qué va en .zprofile y qué en .zshrc." />
+  <meta property="og:url" content="https://www.angelgarciadatablog.com/el-path-por-dentro/" />
+  <meta property="og:image" content="https://www.angelgarciadatablog.com/assets/generico_og_banner_all_post.png" />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css?v=4" />
+  <link rel="stylesheet" href="/assets/post.css?v=4" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script>
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({"titulo": "El path por dentro: cómo se arma, cómo se ordena y dónde va cada cosa", "categoria": "bash-shell", "serie": "programas-por-comandos", "series_relacionadas": "", "slug": "el-path-por-dentro", "sistema_operativo": "mac", "fecha_publicacion": "2026-12-07", "video_youtube": ["https://youtube.com/shorts/zw8i6uubgZg", "https://youtube.com/shorts/4H5IVhwndeg", "https://youtube.com/shorts/RbqrwANVZLA"], "videos_verticales": ["https://www.tiktok.com/@angelgarciadatablog/video/7710927172461989126", "https://www.tiktok.com/@angelgarciadatablog/video/7710927770230017301", "https://www.tiktok.com/@angelgarciadatablog/video/7710928301262425364"]});
+</script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KDXJ37SD');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KDXJ37SD"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav class="topnav">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="menu-btn" onclick="abrirSidebar()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="topnav-logo" href="/">Angel García</a>
+  </div>
+  <div class="topnav-links">
+    <a href="/">Inicio</a>
+    <div class="topnav-cursos">
+      <button type="button" class="topnav-cursos-btn" aria-expanded="false" aria-haspopup="true">Cursos<span class="topnav-chev"></span></button>
+      <div class="topnav-cursos-menu">
+        <a href="/curso-sql/">SQL desde cero<span>Gratis · 12 bloques</span></a>
+      </div>
+    </div>
+    <!-- Portafolio oculto hasta tener casos publicados: <a href="/portafolio">Portafolio</a> -->
+    <a href="https://www.youtube.com/@angelgarciadatablog" target="_blank">YouTube</a>
+    <a href="https://www.linkedin.com/in/angelgarciachanga/" target="_blank">LinkedIn</a>
+  </div>
+</nav>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="cerrarSidebar()"></div>
+
+<!-- SIDEBAR FIJO -->
+<aside id="sidebar">
+  <div class="search-box">
+    <input type="text" placeholder="Buscar..." oninput="filtrarSidebar(this.value)" />
+  </div>
+  <nav id="sidebarNav"></nav>
+</aside>
+
+<!-- LAYOUT POST -->
+<div class="post-layout">
+
+  <article class="post-content">
+    <a class="post-volver" href="/?cat=bash-shell">← Volver a Bash & Shell</a>
+    <div class="post-meta">
+      <div class="post-meta-chips">
+        <span class="post-categoria">bash-shell</span>
+        <span class="post-so">Mac</span>
+      </div>
+    </div>
+    <h1 class="post-titulo">El path por dentro: cómo se arma, cómo se ordena y dónde va cada cosa</h1>
+    <div class="post-tags-row">
+      <div class="post-tags"><span class="post-tag">datablog</span> <span class="post-tag">bash-shell</span></div>
+      <span class="post-updated">Actualizado: 2026-12-07</span>
+      <button class="btn-descargar" onclick="descargarPDF()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PDF
+      </button>
+    </div>
+    <hr class="post-divider" />
+    
+<section class="post-shorts" aria-label="Videos cortos">
+  <div class="post-shorts-cabecera">
+    <span class="post-shorts-titulo">En video corto · 3</span>
+    <div class="post-shorts-flechas">
+      <button type="button" class="post-shorts-flecha" data-dir="-1" aria-label="Video anterior">‹</button>
+      <button type="button" class="post-shorts-flecha" data-dir="1" aria-label="Video siguiente">›</button>
+    </div>
+  </div>
+  <div class="post-shorts-pista">
+    <div class="post-short"><iframe src="https://www.tiktok.com/player/v1/7710927172461989126?description=0&amp;music_info=0" loading="lazy" allow="fullscreen" allowfullscreen title="Video corto 1 de 3"></iframe></div>
+    <div class="post-short"><iframe src="https://www.tiktok.com/player/v1/7710927770230017301?description=0&amp;music_info=0" loading="lazy" allow="fullscreen" allowfullscreen title="Video corto 2 de 3"></iframe></div>
+    <div class="post-short"><iframe src="https://www.tiktok.com/player/v1/7710928301262425364?description=0&amp;music_info=0" loading="lazy" allow="fullscreen" allowfullscreen title="Video corto 3 de 3"></iframe></div>
+  </div>
+</section>
+    
+<div class="post-video">
+  <div class="post-video-title">Parte 1 — Borrar el path sin querer</div>
+  <iframe src="https://www.youtube.com/embed/https://youtube.com/shorts/zw8i6uubgZg" allowfullscreen></iframe>
+</div>
+<div class="post-video">
+  <div class="post-video-title">Parte 2 — El orden del path importa</div>
+  <iframe src="https://www.youtube.com/embed/https://youtube.com/shorts/4H5IVhwndeg" allowfullscreen></iframe>
+</div>
+<div class="post-video">
+  <div class="post-video-title">Parte 3 — Variables y atajos</div>
+  <iframe src="https://www.youtube.com/embed/https://youtube.com/shorts/RbqrwANVZLA" allowfullscreen></iframe>
+</div>
+    <div class="post-body" id="post-body"><h2>1. Borrar el path sin querer</h2>
+<p>Abres la terminal, escribes el comando que lista tus archivos y responde <code>command not found</code>. Pruebas otros y casi ninguno funciona. La causa suele ser un comando que tú mismo pegaste.</p>
+<h3>1.1 Cómo se arma el path</h3>
+<p>El path no se guarda en ningún lado. Cada vez que abres la terminal empieza vacío y se arma por partes, y cada parte sale de un archivo:</p>
+<table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Archivo</th>
+<th>Qué aporta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>/etc/paths</code></td>
+<td>Las carpetas que trae tu Mac, donde están los comandos básicos. Es de Apple: no se toca</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>~/.zprofile</code></td>
+<td>La instrucción que dejó Homebrew para agregar su carpeta (<code>/opt/homebrew/bin</code>)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>~/.zshrc</code></td>
+<td>Las instrucciones que agregaste tú o tus instaladores. En mi Mac: la carpeta de Claude Code y la de PostgreSQL</td>
+</tr>
+</tbody>
+</table>
+<p>Cada parte suma sus carpetas a las que ya había. De eso se encarga <code>$PATH</code>.</p>
+<h3>1.2 Qué pasa cuando falta <code>$PATH</code></h3>
+<p>Una instrucción correcta termina con <code>$PATH</code>, que significa "deja todas las carpetas que ya había":</p>
+<pre><code>export PATH=&quot;$HOME/.local/bin:$PATH&quot;
+</code></pre>
+<p>Si ese final se pierde, la instrucción no suma: reemplaza.</p>
+<pre><code>export PATH=&quot;$HOME/.local/bin&quot;
+</code></pre>
+<p>Como el <code>.zshrc</code> se lee al final, el path queda con una sola carpeta y ni los comandos más básicos se encuentran.</p>
+<blockquote>
+<p><strong>Nota:</strong> esa instrucción no borra nada de tu disco; solo se pierde el path armado al abrir la terminal.</p>
+</blockquote>
+<p>Cada terminal nueva vuelve a leer la instrucción rota, así que el problema no se va solo.</p>
+<h3>1.3 Cómo confirmarlo y arreglarlo</h3>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Qué haces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Confirmar</td>
+<td><code>print -l $PATH</code>. Ese comando sí responde porque es parte de la propia terminal, no un programa guardado en una carpeta. Verás una sola carpeta en vez de la lista completa</td>
+</tr>
+<tr>
+<td>2. Arreglar</td>
+<td>Abre el <code>.zshrc</code> desde el Finder con un editor de texto y devuelve <code>$PATH</code> al final de la instrucción</td>
+</tr>
+<tr>
+<td>3. Comprobar</td>
+<td>Guarda y abre otra terminal: el path se arma completo otra vez</td>
+</tr>
+</tbody>
+</table>
+<p>Antes de pegar un comando que te da un instalador, mira que lo que va a escribir en tu <code>.zshrc</code> termine con <code>$PATH</code>.</p>
+<h2>2. El orden del path importa</h2>
+<p>En mi Mac escribí <code>python3</code> esperando la versión que instalé desde la página oficial (3.13) y respondió la 3.14. Ningún Python estaba mal instalado: era el orden del path.</p>
+<h3>2.1 Ver quién responde</h3>
+<p><code>which -a</code> muestra todas las carpetas donde aparece un programa, en el orden en que la terminal las revisa. Responde el de la primera.</p>
+<pre><code>which -a python3
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Posición</th>
+<th>Carpeta</th>
+<th>Qué Python es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>/opt/homebrew/bin</code></td>
+<td>El de Homebrew, 3.14</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>/usr/local/bin</code></td>
+<td>El de la página oficial, 3.13</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>/usr/bin</code></td>
+<td>El que trae macOS</td>
+</tr>
+</tbody>
+</table>
+<p>Como la carpeta de Homebrew va antes, su <code>python3</code> responde. Un proyecto nuevo de Python se crearía con la 3.14, que no elegí.</p>
+<h3>2.2 Cambiar el orden</h3>
+<p>Para que responda el de la página oficial, <code>/usr/local/bin</code> tiene que ir antes que <code>/opt/homebrew/bin</code>. Se hace en el <code>.zshrc</code>, con una instrucción más:</p>
+<pre><code>export PATH=&quot;/usr/local/bin:$PATH&quot;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PATH=</code></td>
+<td>Path es una variable: un nombre que guarda la lista de carpetas. Esta instrucción le da un valor nuevo</td>
+</tr>
+<tr>
+<td><code>/usr/local/bin:</code></td>
+<td>La carpeta que quieres poner primero</td>
+</tr>
+<tr>
+<td><code>$PATH</code></td>
+<td>Todo lo que el path ya tenía antes</td>
+</tr>
+</tbody>
+</table>
+<p>Cada instrucción pone su carpeta delante de lo que ya había, así que <strong>la última que se lee queda primera</strong>. En mi <code>.zshrc</code> ya estaban las de Claude Code y PostgreSQL; la nueva va debajo y queda al frente. Ninguna de esas dos carpetas tiene un <code>python3</code>, así que no se interponen.</p>
+<blockquote>
+<p><strong>Nota:</strong> en <code>/usr/local/bin</code> no solo está <code>python3</code>: también los comandos que se instalaron con él y los de otros programas, como Docker.</p>
+</blockquote>
+<h3>2.3 La regla</h3>
+<p>Si un programa no responde con la versión que esperas:</p>
+<ol>
+<li>Mira con <code>which -a</code> en qué carpeta está el que responde.</li>
+<li>Decide qué carpeta tiene que ir arriba.</li>
+</ol>
+<h2>3. Variables y atajos: qué va en cada archivo</h2>
+<h3>3.1 Qué es una variable</h3>
+<p>Una variable es un nombre que guarda un valor. <code>PATH</code> es una. Se crea con <code>export</code>:</p>
+<pre><code>export ANGEL=&quot;https://www.angelgarciadatablog.com&quot;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Escribes</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>echo $ANGEL</code></td>
+<td>Muestra la dirección. El <code>$</code> le dice a la terminal: usa lo que guarda la variable</td>
+</tr>
+<tr>
+<td><code>ANGEL</code> (sin <code>$</code>)</td>
+<td><code>command not found</code>: no es un comando, es un nombre que guarda un valor</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Qué es un atajo</h3>
+<p>Un atajo es un comando nuevo que creas tú, y se usa con su nombre. Por ejemplo, uno llamado <code>web</code> que abre en el navegador la dirección que guarda la variable:</p>
+<pre><code>alias web='open $ANGEL'
+</code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se usa con</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variable</td>
+<td><code>$nombre</code></td>
+<td>Guardar un valor</td>
+</tr>
+<tr>
+<td>Atajo</td>
+<td><code>nombre</code></td>
+<td>Ejecutar algo</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 Dónde se guardan</h3>
+<p>Si los escribes en la terminal, duran solo mientras esa terminal está abierta. Para tenerlos en todas, van en uno de los dos archivos que la Mac lee al abrir, los dos en tu carpeta personal:</p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Qué va</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~/.zprofile</code></td>
+<td>Variables</td>
+<td><code>PATH</code>, <code>ANGEL</code>. Homebrew dejó ahí su instrucción del path</td>
+</tr>
+<tr>
+<td><code>~/.zshrc</code></td>
+<td>Atajos y funciones</td>
+<td><code>web</code>, los atajos que empiezan con <code>hola-</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Nota:</strong> en Linux, <code>.profile</code> para las variables y <code>.bashrc</code> para los atajos.</p>
+</blockquote>
+<p>Separarlos no es una regla de la terminal: en la Mac cada ventana lee los dos archivos, primero <code>.zprofile</code> y después <code>.zshrc</code>, así que una variable en <code>.zshrc</code> funciona igual. Es una forma de saber dónde está cada cosa.</p>
+<h3>3.4 Para qué sirve <code>export</code></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Quién ve la variable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin <code>export</code></td>
+<td>Solo la terminal</td>
+</tr>
+<tr>
+<td>Con <code>export</code></td>
+<td>La terminal y también los programas que abres desde ella</td>
+</tr>
+</tbody>
+</table>
+<p>Por eso las instrucciones que cambian el path llevan <code>export</code>: los programas también necesitan saber dónde buscar.</p></div>
+    
+<div class="post-relacionados">
+  <div class="post-relacionados-titulo">Posts relacionados</div>
+  <div class="relacionados-lista">
+    <a class="relacionado-item" href="/configurar-atajos-terminal-mac">Configurar atajos en la terminal de Mac</a>
+
+  </div>
+</div>
+    <nav class="post-nav">
+      <a class="nav-anterior" href="/el-path"><span class="nav-label">← Anterior en la serie</span><span class="nav-titulo">El path: por qué la terminal no encuentra lo que instalaste</span></a>
+      
+    </nav>
+  </article>
+
+  <!-- TOC DERECHO -->
+  <aside class="sidebar-der">
+    <div class="sidebar-section-title">En esta página</div>
+    <nav class="toc-lista" id="toc"></nav>
+  </aside>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>const CURRENT_SLUG = 'el-path-por-dentro';</script>
+<script src="/assets/sidebar.js?v=7"></script>
+<script src="/assets/post.js?v=2"></script>
+
+</body>
+</html>

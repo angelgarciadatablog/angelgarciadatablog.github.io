@@ -1,5 +1,63 @@
 [
   {
+    "titulo": "El path: por qué la terminal no encuentra lo que instalaste",
+    "slug": "el-path",
+    "categoria": "bash-shell",
+    "tags": [
+      "datablog",
+      "bash-shell"
+    ],
+    "updated": "2026-12-07",
+    "posts-relacionados": [
+      "configurar-atajos-terminal-mac",
+      "terminal-shell-zsh-y-powershell"
+    ],
+    "video-youtube": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7709137655107161364",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7709138506450242837",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7709139171604057365",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7709139524470721798"
+    ],
+    "sistema-operativo": "mac",
+    "repositorio": "",
+    "descripcion": "Qué es el .zshrc, qué es el path, qué hay dentro de sus carpetas (accesos directos) y qué hace el comando que te piden pegar cuando instalas algo y la terminal no lo encuentra.",
+    "serie": "programas-por-comandos",
+    "series-relacionadas": "",
+    "parte-anterior": "instalar-sin-sorpresas",
+    "parte-siguiente": "el-path-por-dentro"
+  },
+  {
+    "titulo": "El path por dentro: cómo se arma, cómo se ordena y dónde va cada cosa",
+    "slug": "el-path-por-dentro",
+    "categoria": "bash-shell",
+    "tags": [
+      "datablog",
+      "bash-shell"
+    ],
+    "updated": "2026-12-07",
+    "posts-relacionados": [
+      "configurar-atajos-terminal-mac"
+    ],
+    "video-youtube": [
+      "https://youtube.com/shorts/zw8i6uubgZg",
+      "https://youtube.com/shorts/4H5IVhwndeg",
+      "https://youtube.com/shorts/RbqrwANVZLA"
+    ],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7710927172461989126",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7710927770230017301",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7710928301262425364"
+    ],
+    "sistema-operativo": "mac",
+    "repositorio": "",
+    "descripcion": "Cómo se arma el path cada vez que abres la terminal, qué pasa si a una instrucción le falta $PATH, cómo cambiar el orden de las carpetas y qué va en .zprofile y qué en .zshrc.",
+    "serie": "programas-por-comandos",
+    "series-relacionadas": "",
+    "parte-anterior": "el-path",
+    "parte-siguiente": ""
+  },
+  {
     "titulo": "Tus datos de Spotify: autenticación con OAuth en Python",
     "slug": "autenticacion-oauth-spotify",
     "categoria": "apis",
@@ -205,34 +263,6 @@
     "series-relacionadas": "",
     "parte-anterior": "que-es-un-cli-y-donde-se-consigue",
     "parte-siguiente": "el-path"
-  },
-  {
-    "titulo": "El path: por qué la terminal no encuentra lo que instalaste",
-    "slug": "el-path",
-    "categoria": "bash-shell",
-    "tags": [
-      "datablog",
-      "bash-shell"
-    ],
-    "updated": "2026-11-18",
-    "posts-relacionados": [
-      "configurar-atajos-terminal-mac",
-      "terminal-shell-zsh-y-powershell"
-    ],
-    "video-youtube": [],
-    "videos-verticales": [
-      "https://www.tiktok.com/@angelgarciadatablog/video/7709137655107161364",
-      "https://www.tiktok.com/@angelgarciadatablog/video/7709138506450242837",
-      "https://www.tiktok.com/@angelgarciadatablog/video/7709139171604057365",
-      "https://www.tiktok.com/@angelgarciadatablog/video/7709139524470721798"
-    ],
-    "sistema-operativo": "mac",
-    "repositorio": "",
-    "descripcion": "Qué es el .zshrc, qué es el path, qué hay dentro de sus carpetas (accesos directos) y qué hace el comando que te piden pegar cuando instalas algo y la terminal no lo encuentra.",
-    "serie": "programas-por-comandos",
-    "series-relacionadas": "",
-    "parte-anterior": "instalar-sin-sorpresas",
-    "parte-siguiente": ""
   },
   {
     "titulo": "Qué es un CLI y dónde se consigue",
