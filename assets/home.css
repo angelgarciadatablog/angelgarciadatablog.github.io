@@ -5,11 +5,25 @@
   max-width: 960px;
 }
 
+/* Título + contadores al costado, alineados por la línea base del texto. */
+.home-titulo-fila {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-bottom: 32px;
+}
+
 .home-titulo {
   font-size: 28px;
   font-weight: 700;
   color: var(--color-texto);
-  margin-bottom: 32px;
+  margin: 0;
+}
+
+.home-stats {
+  font-size: 13px;
+  color: var(--color-texto-suave);
 }
 
 /* Con una categoría activa, la pantalla es solo esa categoría: se oculta

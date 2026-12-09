@@ -20,8 +20,20 @@ async function init() {
   const catUrl = new URLSearchParams(location.search).get('cat');
   if (catUrl && CATEGORIAS[catUrl]) categoriaActiva = catUrl;
 
+  renderStats();
   renderCatGrid();
   renderPosts(getPostsFiltrados());
+}
+
+// ─── CONTADORES JUNTO AL TÍTULO ───────────────────────────────────────────────
+// Salen de posts.json (solo posts visibles). Videos = los de TikTok
+// (`videos-verticales`); el blog ya no incrusta videos de YouTube.
+function renderStats() {
+  const posts = todosLosPosts.length;
+  const videos = todosLosPosts.reduce((n, p) => n + (p['videos-verticales'] || []).length, 0);
+  const el = document.getElementById('homeStats');
+  if (!el) return;
+  el.textContent = `${posts} ${posts === 1 ? 'post' : 'posts'} · ${videos} ${videos === 1 ? 'video' : 'videos'}`;
 }
 
 function getPostsFiltrados() {

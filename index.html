@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="/img/favicon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/styles.css?v=4" />
-  <link rel="stylesheet" href="/assets/home.css?v=3" />
+  <link rel="stylesheet" href="/assets/home.css?v=4" />
   <!-- Oculta homeIntro ANTES del primer pintado si la URL ya trae ?cat=,
        para no mostrarlo un instante y recién después ocultarlo (parpadeo). -->
   <script>
@@ -63,7 +63,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- CONTENIDO -->
 <div class="home-layout">
   <main class="home-content">
-    <h1 class="home-titulo">Datablog</h1>
+    <div class="home-titulo-fila">
+      <h1 class="home-titulo">Datablog</h1>
+      <span class="home-stats" id="homeStats"></span>
+    </div>
 
     <!-- Solo se ve en la portada (sin categoría activa). Al entrar a la
          pantalla de una categoría, home.js oculta este bloque entero. -->
@@ -80,7 +83,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <script src="/assets/sidebar.js?v=7"></script>
-<script src="/assets/home.js?v=4"></script>
+<script src="/assets/home.js?v=5"></script>
 
 </body>
 </html>
