@@ -22,6 +22,46 @@
     "parte-siguiente": ""
   },
   {
+    "titulo": "LocalSend: qué es y cómo instalarlo",
+    "slug": "localsend-pasar-archivos-sin-cables",
+    "categoria": "herramientas",
+    "tags": [
+      "datablog",
+      "herramientas"
+    ],
+    "updated": "2026-12-09",
+    "posts-relacionados": [],
+    "video-youtube": [],
+    "videos-verticales": [],
+    "sistema-operativo": "Mac, Windows & Linux",
+    "repositorio": "",
+    "descripcion": "Qué es LocalSend y cómo instalarlo en Windows, Mac y Ubuntu: comandos con winget, Homebrew, Snap y Flatpak, red y permisos.",
+    "serie": "localsend",
+    "series-relacionadas": "",
+    "parte-anterior": "",
+    "parte-siguiente": ""
+  },
+  {
+    "titulo": "Obsidian: qué es y cómo instalarlo",
+    "slug": "obsidian-todo-en-un-solo-lugar",
+    "categoria": "herramientas",
+    "tags": [
+      "datablog",
+      "herramientas"
+    ],
+    "updated": "2026-12-09",
+    "posts-relacionados": [],
+    "video-youtube": [],
+    "videos-verticales": [],
+    "sistema-operativo": "Mac, Windows & Linux",
+    "repositorio": "",
+    "descripcion": "Qué es Obsidian y cómo instalarlo en Windows, Mac y Ubuntu: comandos con winget, Homebrew, Snap y Flatpak, y la página oficial.",
+    "serie": "obsidian",
+    "series-relacionadas": "",
+    "parte-anterior": "",
+    "parte-siguiente": ""
+  },
+  {
     "titulo": "El path: por qué la terminal no encuentra lo que instalaste",
     "slug": "el-path",
     "categoria": "bash-shell",
@@ -216,46 +256,6 @@
     "series-relacionadas": "",
     "parte-anterior": "",
     "parte-siguiente": "root-y-usuarios-iam"
-  },
-  {
-    "titulo": "LocalSend: qué es y cómo instalarlo",
-    "slug": "localsend-pasar-archivos-sin-cables",
-    "categoria": "herramientas",
-    "tags": [
-      "datablog",
-      "herramientas"
-    ],
-    "updated": "2026-11-29",
-    "posts-relacionados": [],
-    "video-youtube": [],
-    "videos-verticales": [],
-    "sistema-operativo": "Mac, Windows & Linux",
-    "repositorio": "",
-    "descripcion": "Qué es LocalSend y cómo instalarlo en Windows, Mac y Ubuntu: comandos con winget, Homebrew, Snap y Flatpak, red y permisos.",
-    "serie": "",
-    "series-relacionadas": "",
-    "parte-anterior": "",
-    "parte-siguiente": ""
-  },
-  {
-    "titulo": "Obsidian: qué es y cómo instalarlo",
-    "slug": "obsidian-todo-en-un-solo-lugar",
-    "categoria": "herramientas",
-    "tags": [
-      "datablog",
-      "herramientas"
-    ],
-    "updated": "2026-11-29",
-    "posts-relacionados": [],
-    "video-youtube": [],
-    "videos-verticales": [],
-    "sistema-operativo": "Mac, Windows & Linux",
-    "repositorio": "",
-    "descripcion": "Qué es Obsidian y cómo instalarlo en Windows, Mac y Ubuntu: comandos con winget, Homebrew, Snap y Flatpak, y la página oficial.",
-    "serie": "",
-    "series-relacionadas": "",
-    "parte-anterior": "",
-    "parte-siguiente": ""
   },
   {
     "titulo": "Instalar programas de comandos sin sorpresas",
