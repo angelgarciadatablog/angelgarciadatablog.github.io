@@ -32,7 +32,9 @@
     "updated": "2026-12-09",
     "posts-relacionados": [],
     "video-youtube": [],
-    "videos-verticales": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7713749016659447060"
+    ],
     "sistema-operativo": "Mac, Windows & Linux",
     "repositorio": "",
     "descripcion": "Qué es LocalSend y cómo instalarlo en Windows, Mac y Ubuntu: comandos con winget, Homebrew, Snap y Flatpak, red y permisos.",
@@ -52,7 +54,9 @@
     "updated": "2026-12-09",
     "posts-relacionados": [],
     "video-youtube": [],
-    "videos-verticales": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7713748602878807317"
+    ],
     "sistema-operativo": "Mac, Windows & Linux",
     "repositorio": "",
     "descripcion": "Qué es Obsidian y cómo instalarlo en Windows, Mac y Ubuntu: comandos con winget, Homebrew, Snap y Flatpak, y la página oficial.",
