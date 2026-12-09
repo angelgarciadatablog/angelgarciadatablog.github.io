@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rm: borrar archivos y carpetas · Angel García</title>
+  <meta name="description" content="Cómo borrar un archivo y una carpeta con rm en la terminal, qué hacen -r y -f, y por qué rm -rf es el comando que más conviene leer dos veces antes de pulsar Enter." />
+  <link rel="canonical" href="https://www.angelgarciadatablog.com/borrar-archivos-y-carpetas-con-rm/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="rm: borrar archivos y carpetas" />
+  <meta property="og:description" content="Cómo borrar un archivo y una carpeta con rm en la terminal, qué hacen -r y -f, y por qué rm -rf es el comando que más conviene leer dos veces antes de pulsar Enter." />
+  <meta property="og:url" content="https://www.angelgarciadatablog.com/borrar-archivos-y-carpetas-con-rm/" />
+  <meta property="og:image" content="https://www.angelgarciadatablog.com/assets/generico_og_banner_all_post.png" />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css?v=4" />
+  <link rel="stylesheet" href="/assets/post.css?v=4" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script>
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({"titulo": "rm: borrar archivos y carpetas", "categoria": "bash-shell", "serie": "comandos-basicos-de-terminal", "series_relacionadas": "", "slug": "borrar-archivos-y-carpetas-con-rm", "sistema_operativo": "mac", "fecha_publicacion": "2026-12-09", "video_youtube": [], "videos_verticales": ["https://www.tiktok.com/@angelgarciadatablog/video/7715060645527293205"]});
+</script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KDXJ37SD');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KDXJ37SD"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav class="topnav">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="menu-btn" onclick="abrirSidebar()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="topnav-logo" href="/">Angel García</a>
+  </div>
+  <div class="topnav-links">
+    <a href="/">Inicio</a>
+    <div class="topnav-cursos">
+      <button type="button" class="topnav-cursos-btn" aria-expanded="false" aria-haspopup="true">Cursos<span class="topnav-chev"></span></button>
+      <div class="topnav-cursos-menu">
+        <a href="/curso-sql/">SQL desde cero<span>Gratis · 12 bloques</span></a>
+      </div>
+    </div>
+    <!-- Portafolio oculto hasta tener casos publicados: <a href="/portafolio">Portafolio</a> -->
+    <a href="https://www.youtube.com/@angelgarciadatablog" target="_blank">YouTube</a>
+    <a href="https://www.linkedin.com/in/angelgarciachanga/" target="_blank">LinkedIn</a>
+  </div>
+</nav>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="cerrarSidebar()"></div>
+
+<!-- SIDEBAR FIJO -->
+<aside id="sidebar">
+  <div class="search-box">
+    <input type="text" placeholder="Buscar..." oninput="filtrarSidebar(this.value)" />
+  </div>
+  <nav id="sidebarNav"></nav>
+</aside>
+
+<!-- LAYOUT POST -->
+<div class="post-layout">
+
+  <article class="post-content">
+    <a class="post-volver" href="/?cat=bash-shell">← Volver a Bash & Shell</a>
+    <div class="post-meta">
+      <div class="post-meta-chips">
+        <span class="post-categoria">bash-shell</span>
+        <span class="post-so">Mac</span>
+      </div>
+    </div>
+    <h1 class="post-titulo">rm: borrar archivos y carpetas</h1>
+    <div class="post-tags-row">
+      <div class="post-tags"><span class="post-tag">datablog</span> <span class="post-tag">bash-shell</span></div>
+      <span class="post-updated">Actualizado: 2026-12-09</span>
+      <button class="btn-descargar" onclick="descargarPDF()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PDF
+      </button>
+    </div>
+    <hr class="post-divider" />
+    
+<section class="post-shorts" aria-label="Videos cortos">
+  <div class="post-shorts-cabecera">
+    <span class="post-shorts-titulo">En video corto · 1</span>
+    <div class="post-shorts-flechas">
+      <button type="button" class="post-shorts-flecha" data-dir="-1" aria-label="Video anterior">‹</button>
+      <button type="button" class="post-shorts-flecha" data-dir="1" aria-label="Video siguiente">›</button>
+    </div>
+  </div>
+  <div class="post-shorts-pista">
+    <div class="post-short"><iframe src="https://www.tiktok.com/player/v1/7715060645527293205?description=0&amp;music_info=0" loading="lazy" allow="fullscreen" allowfullscreen title="Video corto 1 de 1"></iframe></div>
+  </div>
+</section>
+    
+    <div class="post-body" id="post-body"><h2>1. Qué hace rm</h2>
+<p><code>rm</code> viene de <em>remove</em>, quitar en inglés. Borra archivos y carpetas desde la terminal.</p>
+<p>Con el ratón, un archivo borrado va a la papelera y puedes arrepentirte. Con <code>rm</code> no: <strong>no pasa por ninguna papelera</strong>.</p>
+<h2>2. Borrar un archivo</h2>
+<p>Para los ejemplos, esta es la carpeta de práctica:</p>
+<pre><code>claudia@mi-mac practica-rm % pwd
+/Users/claudia/practica-rm
+
+claudia@mi-mac practica-rm % ls
+fotos  notas.txt
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pwd</code></td>
+<td>Muestra en qué carpeta estás</td>
+</tr>
+<tr>
+<td><code>ls</code></td>
+<td>Lista lo que hay en esa carpeta</td>
+</tr>
+</tbody>
+</table>
+<p>Para borrar el archivo, escribes <code>rm</code> y su nombre:</p>
+<pre><code>rm notas.txt
+</code></pre>
+<p>La terminal no pregunta nada y no responde nada. Para comprobarlo:</p>
+<pre><code>ls
+fotos
+</code></pre>
+<h2>3. Borrar una carpeta</h2>
+<p>Con la carpeta, <code>rm</code> a secas responde con un error:</p>
+<pre><code>rm fotos
+rm: fotos: is a directory
+</code></pre>
+<p>Dice que es un directorio, o sea, una carpeta. <code>rm</code> solo borra archivos.</p>
+<p>Antes de borrar una carpeta, conviene mirar qué tiene dentro. <code>ls -a</code> muestra también lo oculto:</p>
+<pre><code>ls -a fotos
+.        ..        playa.jpg
+</code></pre>
+<p>Si de verdad quieres borrarla, agrega <code>-r</code>:</p>
+<pre><code>rm -r fotos
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Viene de</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-r</code></td>
+<td><em>recursive</em></td>
+<td>Entra en la carpeta, borra todo lo que encuentra y después la carpeta</td>
+</tr>
+</tbody>
+</table>
+<p>Con <code>ls</code> compruebas que ya no está.</p>
+<h2>4. rm -rf</h2>
+<p>Es el comando famoso. Une dos opciones:</p>
+<table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Viene de</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-r</code></td>
+<td><em>recursive</em></td>
+<td>Borra la carpeta con todo lo que tiene dentro</td>
+</tr>
+<tr>
+<td><code>-f</code></td>
+<td><em>force</em></td>
+<td>No pregunta, y tampoco se queja si algo no existe</td>
+</tr>
+</tbody>
+</table>
+<p>Juntas forman un comando que borra carpetas enteras sin detenerse. Por eso, antes de pulsar Enter, lee dos veces la ruta que escribiste.</p>
+<h2>5. Resumen</h2>
+<table>
+<thead>
+<tr>
+<th>Quieres borrar</th>
+<th>Escribes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un archivo</td>
+<td><code>rm notas.txt</code></td>
+</tr>
+<tr>
+<td>Una carpeta con lo que tiene dentro</td>
+<td><code>rm -r fotos</code></td>
+</tr>
+<tr>
+<td>Una carpeta sin que pregunte ni se queje</td>
+<td><code>rm -rf fotos</code></td>
+</tr>
+</tbody>
+</table>
+<p>Todos los ejemplos son del Mac. Cambia el texto de los mensajes, no el comando.</p></div>
+    
+    <nav class="post-nav">
+      <a class="nav-anterior" href="/rutas-relativas-y-los-dos-puntos"><span class="nav-label">← Anterior en la serie</span><span class="nav-titulo">Rutas relativas en Linux: el punto y los dos puntos</span></a>
+      <a class="nav-siguiente" href="/mover-y-renombrar-con-mv"><span class="nav-label">Siguiente en la serie →</span><span class="nav-titulo">mv: mover y renombrar archivos</span></a>
+    </nav>
+  </article>
+
+  <!-- TOC DERECHO -->
+  <aside class="sidebar-der">
+    <div class="sidebar-section-title">En esta página</div>
+    <nav class="toc-lista" id="toc"></nav>
+  </aside>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>const CURRENT_SLUG = 'borrar-archivos-y-carpetas-con-rm';</script>
+<script src="/assets/sidebar.js?v=7"></script>
+<script src="/assets/post.js?v=2"></script>
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mv: mover y renombrar archivos · Angel García</title>
+  <meta name="description" content="Cómo renombrar y mover archivos con mv en la terminal, por qué es el mismo comando para las dos cosas, y los dos errores que borran información sin avisar: la carpeta mal escrita y el archivo que reemplaza a otro." />
+  <link rel="canonical" href="https://www.angelgarciadatablog.com/mover-y-renombrar-con-mv/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="mv: mover y renombrar archivos" />
+  <meta property="og:description" content="Cómo renombrar y mover archivos con mv en la terminal, por qué es el mismo comando para las dos cosas, y los dos errores que borran información sin avisar: la carpeta mal escrita y el archivo que reemplaza a otro." />
+  <meta property="og:url" content="https://www.angelgarciadatablog.com/mover-y-renombrar-con-mv/" />
+  <meta property="og:image" content="https://www.angelgarciadatablog.com/assets/generico_og_banner_all_post.png" />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css?v=4" />
+  <link rel="stylesheet" href="/assets/post.css?v=4" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script>
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({"titulo": "mv: mover y renombrar archivos", "categoria": "bash-shell", "serie": "comandos-basicos-de-terminal", "series_relacionadas": "", "slug": "mover-y-renombrar-con-mv", "sistema_operativo": "mac", "fecha_publicacion": "2026-12-09", "video_youtube": [], "videos_verticales": ["https://www.tiktok.com/@angelgarciadatablog/video/7716226960581528853"]});
+</script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KDXJ37SD');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KDXJ37SD"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav class="topnav">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="menu-btn" onclick="abrirSidebar()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="topnav-logo" href="/">Angel García</a>
+  </div>
+  <div class="topnav-links">
+    <a href="/">Inicio</a>
+    <div class="topnav-cursos">
+      <button type="button" class="topnav-cursos-btn" aria-expanded="false" aria-haspopup="true">Cursos<span class="topnav-chev"></span></button>
+      <div class="topnav-cursos-menu">
+        <a href="/curso-sql/">SQL desde cero<span>Gratis · 12 bloques</span></a>
+      </div>
+    </div>
+    <!-- Portafolio oculto hasta tener casos publicados: <a href="/portafolio">Portafolio</a> -->
+    <a href="https://www.youtube.com/@angelgarciadatablog" target="_blank">YouTube</a>
+    <a href="https://www.linkedin.com/in/angelgarciachanga/" target="_blank">LinkedIn</a>
+  </div>
+</nav>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="cerrarSidebar()"></div>
+
+<!-- SIDEBAR FIJO -->
+<aside id="sidebar">
+  <div class="search-box">
+    <input type="text" placeholder="Buscar..." oninput="filtrarSidebar(this.value)" />
+  </div>
+  <nav id="sidebarNav"></nav>
+</aside>
+
+<!-- LAYOUT POST -->
+<div class="post-layout">
+
+  <article class="post-content">
+    <a class="post-volver" href="/?cat=bash-shell">← Volver a Bash & Shell</a>
+    <div class="post-meta">
+      <div class="post-meta-chips">
+        <span class="post-categoria">bash-shell</span>
+        <span class="post-so">Mac</span>
+      </div>
+    </div>
+    <h1 class="post-titulo">mv: mover y renombrar archivos</h1>
+    <div class="post-tags-row">
+      <div class="post-tags"><span class="post-tag">datablog</span> <span class="post-tag">bash-shell</span></div>
+      <span class="post-updated">Actualizado: 2026-12-09</span>
+      <button class="btn-descargar" onclick="descargarPDF()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PDF
+      </button>
+    </div>
+    <hr class="post-divider" />
+    
+<section class="post-shorts" aria-label="Videos cortos">
+  <div class="post-shorts-cabecera">
+    <span class="post-shorts-titulo">En video corto · 1</span>
+    <div class="post-shorts-flechas">
+      <button type="button" class="post-shorts-flecha" data-dir="-1" aria-label="Video anterior">‹</button>
+      <button type="button" class="post-shorts-flecha" data-dir="1" aria-label="Video siguiente">›</button>
+    </div>
+  </div>
+  <div class="post-shorts-pista">
+    <div class="post-short"><iframe src="https://www.tiktok.com/player/v1/7716226960581528853?description=0&amp;music_info=0" loading="lazy" allow="fullscreen" allowfullscreen title="Video corto 1 de 1"></iframe></div>
+  </div>
+</section>
+    
+    <div class="post-body" id="post-body"><h2>1. Un comando, dos tareas</h2>
+<p>Con el ratón, cambiar el nombre de un archivo es una cosa y arrastrarlo a otra carpeta es otra. En la terminal las dos se hacen con el mismo comando: <code>mv</code>, de <em>move</em>, mover en inglés.</p>
+<p>Para los ejemplos, esta es la carpeta de práctica:</p>
+<pre><code>claudia@mi-mac practica-mv % pwd
+/Users/claudia/practica-mv
+
+claudia@mi-mac practica-mv % ls
+borrador.txt  documentos  notas.txt
+</code></pre>
+<h2>2. Renombrar</h2>
+<p>Escribes <code>mv</code>, el nombre que tiene y el nombre que quieres:</p>
+<pre><code>mv borrador.txt informe.txt
+</code></pre>
+<p>La terminal no responde nada. Con <code>ls</code> lo compruebas:</p>
+<pre><code>ls
+documentos  informe.txt  notas.txt
+</code></pre>
+<h2>3. Mover a una carpeta</h2>
+<p>Es el mismo comando. Si lo último que escribes es una carpeta que existe, el archivo se va adentro:</p>
+<pre><code>mv informe.txt documentos
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Lo último que escribes</th>
+<th>Qué hace <code>mv</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Una carpeta que existe</td>
+<td>Mete el archivo adentro</td>
+</tr>
+<tr>
+<td>Un nombre que no existe</td>
+<td>Cambia el nombre del archivo</td>
+</tr>
+</tbody>
+</table>
+<h2>4. La ecuación de mv</h2>
+<p><code>mv</code> siempre se lee igual: primero lo que quieres mover, al final a dónde.</p>
+<pre><code>mv playa.jpg recibo.pdf fotos documentos
+</code></pre>
+<p>Puedes mover varias cosas a la vez: archivos, carpetas, las que quieras. Todo se va a lo último que escribas. Cuando son varias, lo último tiene que ser una carpeta que ya existe. Si no, responde con un error y no mueve nada:</p>
+<pre><code>mv playa.jpg recibo.pdf resumen
+mv: resumen is not a directory
+</code></pre>
+<h2>5. Primer error: la carpeta mal escrita</h2>
+<p>Quieres mover <code>notas.txt</code> a <code>documentos</code>, pero te comes la letra S:</p>
+<pre><code>mv notas.txt documento
+</code></pre>
+<p>No hay ningún error. Como <code>documento</code> no existe, <code>mv</code> entiende que quieres renombrar: ahora tienes un archivo llamado <code>documento</code> y tus notas parecen haber desaparecido. Se arregla con <code>mv</code> al revés:</p>
+<pre><code>mv documento notas.txt
+</code></pre>
+<p>Para evitarlo, escribe una barra al final de la carpeta. Así le dices que esperas una carpeta, y si te equivocas en el nombre, avisa:</p>
+<pre><code>mv notas.txt documento/
+mv: rename notas.txt to documento/: No such file or directory
+</code></pre>
+<h2>6. Segundo error: reemplazar sin preguntar</h2>
+<p>Si en <code>documentos</code> ya hay un <code>informe.txt</code> y mueves ahí otro <code>informe.txt</code>, <code>mv</code> reemplaza el que estaba, sin preguntar y sin papelera. Querías mover un archivo y borraste información.</p>
+<p>Con <code>-i</code>, de <em>interactive</em>, primero pregunta:</p>
+<pre><code>mv -i informe.txt documentos
+overwrite documentos/informe.txt? (y/n [n])
+</code></pre>
+<p>Si respondes <code>n</code>, los dos archivos se quedan como estaban:</p>
+<pre><code>n
+not overwritten
+</code></pre>
+<h2>7. La regla</h2>
+<p>Para mover un archivo dentro de una carpeta, siempre:</p>
+<pre><code>mv -i informe.txt documentos/
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code> al final</td>
+<td>No le cambias el nombre sin querer</td>
+</tr>
+<tr>
+<td><code>-i</code></td>
+<td>No reescribes el archivo que tiene el mismo nombre</td>
+</tr>
+</tbody>
+</table>
+<p>La regla vale para archivos. Si el origen es una carpeta, <code>mv -i fotos album/</code> la renombra a <code>album</code> sin error aunque <code>album</code> no exista.</p>
+<p>Todos los ejemplos son del Mac. En Linux cambia el texto de los mensajes, no el comando.</p></div>
+    
+    <nav class="post-nav">
+      <a class="nav-anterior" href="/borrar-archivos-y-carpetas-con-rm"><span class="nav-label">← Anterior en la serie</span><span class="nav-titulo">rm: borrar archivos y carpetas</span></a>
+      <a class="nav-siguiente" href="/rutas-al-mover-y-renombrar"><span class="nav-label">Siguiente en la serie →</span><span class="nav-titulo">mv con rutas: renombrar y mover archivos lejos de tu carpeta</span></a>
+    </nav>
+  </article>
+
+  <!-- TOC DERECHO -->
+  <aside class="sidebar-der">
+    <div class="sidebar-section-title">En esta página</div>
+    <nav class="toc-lista" id="toc"></nav>
+  </aside>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>const CURRENT_SLUG = 'mover-y-renombrar-con-mv';</script>
+<script src="/assets/sidebar.js?v=7"></script>
+<script src="/assets/post.js?v=2"></script>
+
+</body>
+</html>

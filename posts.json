@@ -1,5 +1,71 @@
 [
   {
+    "titulo": "rm: borrar archivos y carpetas",
+    "slug": "borrar-archivos-y-carpetas-con-rm",
+    "categoria": "bash-shell",
+    "tags": [
+      "datablog",
+      "bash-shell"
+    ],
+    "updated": "2026-12-09",
+    "posts-relacionados": [],
+    "video-youtube": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7715060645527293205"
+    ],
+    "sistema-operativo": "mac",
+    "repositorio": "",
+    "descripcion": "Cómo borrar un archivo y una carpeta con rm en la terminal, qué hacen -r y -f, y por qué rm -rf es el comando que más conviene leer dos veces antes de pulsar Enter.",
+    "serie": "comandos-basicos-de-terminal",
+    "series-relacionadas": "",
+    "parte-anterior": "rutas-relativas-y-los-dos-puntos",
+    "parte-siguiente": "mover-y-renombrar-con-mv"
+  },
+  {
+    "titulo": "mv: mover y renombrar archivos",
+    "slug": "mover-y-renombrar-con-mv",
+    "categoria": "bash-shell",
+    "tags": [
+      "datablog",
+      "bash-shell"
+    ],
+    "updated": "2026-12-09",
+    "posts-relacionados": [],
+    "video-youtube": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7716226960581528853"
+    ],
+    "sistema-operativo": "mac",
+    "repositorio": "",
+    "descripcion": "Cómo renombrar y mover archivos con mv en la terminal, por qué es el mismo comando para las dos cosas, y los dos errores que borran información sin avisar: la carpeta mal escrita y el archivo que reemplaza a otro.",
+    "serie": "comandos-basicos-de-terminal",
+    "series-relacionadas": "",
+    "parte-anterior": "borrar-archivos-y-carpetas-con-rm",
+    "parte-siguiente": "rutas-al-mover-y-renombrar"
+  },
+  {
+    "titulo": "mv con rutas: renombrar y mover archivos lejos de tu carpeta",
+    "slug": "rutas-al-mover-y-renombrar",
+    "categoria": "bash-shell",
+    "tags": [
+      "datablog",
+      "bash-shell"
+    ],
+    "updated": "2026-12-09",
+    "posts-relacionados": [],
+    "video-youtube": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7716230508115512628"
+    ],
+    "sistema-operativo": "mac",
+    "repositorio": "",
+    "descripcion": "Cómo usar rutas con mv para renombrar o mover un archivo que está en otra carpeta sin ir hasta allá, y la regla para saber qué hace: si cambia el nombre, la carpeta o las dos cosas.",
+    "serie": "comandos-basicos-de-terminal",
+    "series-relacionadas": "",
+    "parte-anterior": "mover-y-renombrar-con-mv",
+    "parte-siguiente": ""
+  },
+  {
     "titulo": "Costos de ElevenLabs",
     "slug": "costos-de-elevenlabs",
     "categoria": "herramientas",

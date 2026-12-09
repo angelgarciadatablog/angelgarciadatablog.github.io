@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mv con rutas: renombrar y mover archivos lejos de tu carpeta · Angel García</title>
+  <meta name="description" content="Cómo usar rutas con mv para renombrar o mover un archivo que está en otra carpeta sin ir hasta allá, y la regla para saber qué hace: si cambia el nombre, la carpeta o las dos cosas." />
+  <link rel="canonical" href="https://www.angelgarciadatablog.com/rutas-al-mover-y-renombrar/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="mv con rutas: renombrar y mover archivos lejos de tu carpeta" />
+  <meta property="og:description" content="Cómo usar rutas con mv para renombrar o mover un archivo que está en otra carpeta sin ir hasta allá, y la regla para saber qué hace: si cambia el nombre, la carpeta o las dos cosas." />
+  <meta property="og:url" content="https://www.angelgarciadatablog.com/rutas-al-mover-y-renombrar/" />
+  <meta property="og:image" content="https://www.angelgarciadatablog.com/assets/generico_og_banner_all_post.png" />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css?v=4" />
+  <link rel="stylesheet" href="/assets/post.css?v=4" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script>
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({"titulo": "mv con rutas: renombrar y mover archivos lejos de tu carpeta", "categoria": "bash-shell", "serie": "comandos-basicos-de-terminal", "series_relacionadas": "", "slug": "rutas-al-mover-y-renombrar", "sistema_operativo": "mac", "fecha_publicacion": "2026-12-09", "video_youtube": [], "videos_verticales": ["https://www.tiktok.com/@angelgarciadatablog/video/7716230508115512628"]});
+</script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KDXJ37SD');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KDXJ37SD"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav class="topnav">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="menu-btn" onclick="abrirSidebar()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="topnav-logo" href="/">Angel García</a>
+  </div>
+  <div class="topnav-links">
+    <a href="/">Inicio</a>
+    <div class="topnav-cursos">
+      <button type="button" class="topnav-cursos-btn" aria-expanded="false" aria-haspopup="true">Cursos<span class="topnav-chev"></span></button>
+      <div class="topnav-cursos-menu">
+        <a href="/curso-sql/">SQL desde cero<span>Gratis · 12 bloques</span></a>
+      </div>
+    </div>
+    <!-- Portafolio oculto hasta tener casos publicados: <a href="/portafolio">Portafolio</a> -->
+    <a href="https://www.youtube.com/@angelgarciadatablog" target="_blank">YouTube</a>
+    <a href="https://www.linkedin.com/in/angelgarciachanga/" target="_blank">LinkedIn</a>
+  </div>
+</nav>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="cerrarSidebar()"></div>
+
+<!-- SIDEBAR FIJO -->
+<aside id="sidebar">
+  <div class="search-box">
+    <input type="text" placeholder="Buscar..." oninput="filtrarSidebar(this.value)" />
+  </div>
+  <nav id="sidebarNav"></nav>
+</aside>
+
+<!-- LAYOUT POST -->
+<div class="post-layout">
+
+  <article class="post-content">
+    <a class="post-volver" href="/?cat=bash-shell">← Volver a Bash & Shell</a>
+    <div class="post-meta">
+      <div class="post-meta-chips">
+        <span class="post-categoria">bash-shell</span>
+        <span class="post-so">Mac</span>
+      </div>
+    </div>
+    <h1 class="post-titulo">mv con rutas: renombrar y mover archivos lejos de tu carpeta</h1>
+    <div class="post-tags-row">
+      <div class="post-tags"><span class="post-tag">datablog</span> <span class="post-tag">bash-shell</span></div>
+      <span class="post-updated">Actualizado: 2026-12-09</span>
+      <button class="btn-descargar" onclick="descargarPDF()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PDF
+      </button>
+    </div>
+    <hr class="post-divider" />
+    
+<section class="post-shorts" aria-label="Videos cortos">
+  <div class="post-shorts-cabecera">
+    <span class="post-shorts-titulo">En video corto · 1</span>
+    <div class="post-shorts-flechas">
+      <button type="button" class="post-shorts-flecha" data-dir="-1" aria-label="Video anterior">‹</button>
+      <button type="button" class="post-shorts-flecha" data-dir="1" aria-label="Video siguiente">›</button>
+    </div>
+  </div>
+  <div class="post-shorts-pista">
+    <div class="post-short"><iframe src="https://www.tiktok.com/player/v1/7716230508115512628?description=0&amp;music_info=0" loading="lazy" allow="fullscreen" allowfullscreen title="Video corto 1 de 1"></iframe></div>
+  </div>
+</section>
+    
+    <div class="post-body" id="post-body"><h2>1. El problema</h2>
+<p>Quieres cambiarle el nombre a un archivo, o moverlo, pero no está en tu carpeta de usuario: está en <code>ventas</code>, dentro de <code>trabajo</code>. Con el ratón abrirías <code>trabajo</code>, luego <code>ventas</code>. En la terminal no hace falta ir hasta allá: le escribes el camino. Ese camino se llama <strong>ruta</strong>.</p>
+<h2>2. El ejemplo</h2>
+<p>Estás en tu carpeta de usuario. Dentro hay una carpeta <code>trabajo</code> con dos carpetas: <code>ventas</code> e <code>historial</code>. En <code>ventas</code> hay un archivo de texto, <code>borrador.txt</code>.</p>
+<pre><code>~
+└── trabajo/
+    ├── ventas/
+    │   └── borrador.txt
+    └── historial/
+</code></pre>
+<p>La terminal escribe tu carpeta de usuario con una virgulilla (<code>~</code>). La ruta completa del archivo empieza ahí:</p>
+<pre><code>~/trabajo/ventas/borrador.txt
+</code></pre>
+<p>Sabes que estás en tu carpeta de usuario por la virgulilla del prompt:</p>
+<pre><code>claudia@mi-mac ~ %
+</code></pre>
+<p><code>mv</code> siempre pide dos cosas: dónde está el archivo y cómo se llama, y dónde quieres que quede y cómo quieres que se llame.</p>
+<h2>3. Caso uno: cambiar el nombre</h2>
+<pre><code>mv ~/trabajo/ventas/borrador.txt ~/trabajo/ventas/informe.txt
+</code></pre>
+<p>Las dos rutas empiezan con <code>~</code>, así que cada una es una ruta completa y válida. Las carpetas son las mismas; solo cambia el nombre del final: antes <code>borrador</code>, después <code>informe</code>. El archivo no se mueve, solo cambia de nombre.</p>
+<h2>4. Caso dos: mover</h2>
+<p>Ahora el informe lo quieres en <code>historial</code>. Primero la ruta del informe, después la de la carpeta con una barra al final, y <code>-i</code> por si allá ya hay un archivo con el mismo nombre:</p>
+<pre><code>mv -i ~/trabajo/ventas/informe.txt ~/trabajo/historial/
+</code></pre>
+<p>El archivo cambia de carpeta y conserva su nombre.</p>
+<h2>5. Caso tres: las dos cosas a la vez</h2>
+<p>En la segunda ruta cambias la carpeta y también el nombre del final:</p>
+<pre><code>mv -i ~/trabajo/historial/informe.txt ~/trabajo/ventas/resumen.txt
+</code></pre>
+<p>El archivo se muda y además se llama distinto.</p>
+<h2>6. Cuidado: la segunda ruta sin carpetas</h2>
+<p>Si en la segunda parte escribes solo un nombre, sin carpetas, el archivo se viene a la carpeta donde estás parado, la de usuario, y además cambia de nombre:</p>
+<pre><code>mv ~/trabajo/ventas/resumen.txt final.txt
+</code></pre>
+<p>Ahora el archivo está en <code>~</code> y se llama <code>final.txt</code>.</p>
+<h2>7. Resumen</h2>
+<p>Compara las dos rutas:</p>
+<table>
+<thead>
+<tr>
+<th>Qué cambia entre la primera y la segunda</th>
+<th>Qué hace <code>mv</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Solo el nombre del final</td>
+<td>Renombra</td>
+</tr>
+<tr>
+<td>Solo la carpeta</td>
+<td>Mueve</td>
+</tr>
+<tr>
+<td>Las dos</td>
+<td>Mueve y renombra</td>
+</tr>
+<tr>
+<td>La segunda es solo un nombre</td>
+<td>Trae el archivo a tu carpeta actual y lo renombra</td>
+</tr>
+</tbody>
+</table>
+<p>La ruta no tiene que empezar con <code>~</code>: también sirve el camino desde la carpeta donde estás (<code>trabajo/ventas/borrador.txt</code>) o la ruta completa desde <code>/</code>.</p>
+<p>Todos los ejemplos son del Mac. En Linux cambia el texto de los mensajes, no el comando.</p></div>
+    
+    <nav class="post-nav">
+      <a class="nav-anterior" href="/mover-y-renombrar-con-mv"><span class="nav-label">← Anterior en la serie</span><span class="nav-titulo">mv: mover y renombrar archivos</span></a>
+      
+    </nav>
+  </article>
+
+  <!-- TOC DERECHO -->
+  <aside class="sidebar-der">
+    <div class="sidebar-section-title">En esta página</div>
+    <nav class="toc-lista" id="toc"></nav>
+  </aside>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>const CURRENT_SLUG = 'rutas-al-mover-y-renombrar';</script>
+<script src="/assets/sidebar.js?v=7"></script>
+<script src="/assets/post.js?v=2"></script>
+
+</body>
+</html>
