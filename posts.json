@@ -1,5 +1,27 @@
 [
   {
+    "titulo": "Costos de ElevenLabs",
+    "slug": "costos-de-elevenlabs",
+    "categoria": "herramientas",
+    "tags": [
+      "datablog",
+      "herramientas"
+    ],
+    "updated": "2026-12-09",
+    "posts-relacionados": [],
+    "video-youtube": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7701491919683063060"
+    ],
+    "sistema-operativo": "Mac, Windows & Linux",
+    "repositorio": "",
+    "descripcion": "Cuánto cuesta generar la voz de un video con ElevenLabs, y cómo bajó a casi una quinta parte al pasar de la web a la API y al modelo turbo.",
+    "serie": "elevenlabs",
+    "series-relacionadas": "",
+    "parte-anterior": "",
+    "parte-siguiente": ""
+  },
+  {
     "titulo": "El path: por qué la terminal no encuentra lo que instalaste",
     "slug": "el-path",
     "categoria": "bash-shell",

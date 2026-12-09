@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Costos de ElevenLabs · Angel García</title>
+  <meta name="description" content="Cuánto cuesta generar la voz de un video con ElevenLabs, y cómo bajó a casi una quinta parte al pasar de la web a la API y al modelo turbo." />
+  <link rel="canonical" href="https://www.angelgarciadatablog.com/costos-de-elevenlabs/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Costos de ElevenLabs" />
+  <meta property="og:description" content="Cuánto cuesta generar la voz de un video con ElevenLabs, y cómo bajó a casi una quinta parte al pasar de la web a la API y al modelo turbo." />
+  <meta property="og:url" content="https://www.angelgarciadatablog.com/costos-de-elevenlabs/" />
+  <meta property="og:image" content="https://www.angelgarciadatablog.com/assets/generico_og_banner_all_post.png" />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css?v=4" />
+  <link rel="stylesheet" href="/assets/post.css?v=4" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script>
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({"titulo": "Costos de ElevenLabs", "categoria": "herramientas", "serie": "elevenlabs", "series_relacionadas": "", "slug": "costos-de-elevenlabs", "sistema_operativo": "Mac, Windows & Linux", "fecha_publicacion": "2026-12-09", "video_youtube": [], "videos_verticales": ["https://www.tiktok.com/@angelgarciadatablog/video/7701491919683063060"]});
+</script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KDXJ37SD');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KDXJ37SD"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav class="topnav">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="menu-btn" onclick="abrirSidebar()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="topnav-logo" href="/">Angel García</a>
+  </div>
+  <div class="topnav-links">
+    <a href="/">Inicio</a>
+    <div class="topnav-cursos">
+      <button type="button" class="topnav-cursos-btn" aria-expanded="false" aria-haspopup="true">Cursos<span class="topnav-chev"></span></button>
+      <div class="topnav-cursos-menu">
+        <a href="/curso-sql/">SQL desde cero<span>Gratis · 12 bloques</span></a>
+      </div>
+    </div>
+    <!-- Portafolio oculto hasta tener casos publicados: <a href="/portafolio">Portafolio</a> -->
+    <a href="https://www.youtube.com/@angelgarciadatablog" target="_blank">YouTube</a>
+    <a href="https://www.linkedin.com/in/angelgarciachanga/" target="_blank">LinkedIn</a>
+  </div>
+</nav>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="cerrarSidebar()"></div>
+
+<!-- SIDEBAR FIJO -->
+<aside id="sidebar">
+  <div class="search-box">
+    <input type="text" placeholder="Buscar..." oninput="filtrarSidebar(this.value)" />
+  </div>
+  <nav id="sidebarNav"></nav>
+</aside>
+
+<!-- LAYOUT POST -->
+<div class="post-layout">
+
+  <article class="post-content">
+    <a class="post-volver" href="/?cat=herramientas">← Volver a Herramientas</a>
+    <div class="post-meta">
+      <div class="post-meta-chips">
+        <span class="post-categoria">herramientas</span>
+        <span class="post-so">Mac, Windows & Linux</span>
+      </div>
+    </div>
+    <h1 class="post-titulo">Costos de ElevenLabs</h1>
+    <div class="post-tags-row">
+      <div class="post-tags"><span class="post-tag">datablog</span> <span class="post-tag">herramientas</span></div>
+      <span class="post-updated">Actualizado: 2026-12-09</span>
+      <button class="btn-descargar" onclick="descargarPDF()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PDF
+      </button>
+    </div>
+    <hr class="post-divider" />
+    
+<section class="post-shorts" aria-label="Videos cortos">
+  <div class="post-shorts-cabecera">
+    <span class="post-shorts-titulo">En video corto · 1</span>
+    <div class="post-shorts-flechas">
+      <button type="button" class="post-shorts-flecha" data-dir="-1" aria-label="Video anterior">‹</button>
+      <button type="button" class="post-shorts-flecha" data-dir="1" aria-label="Video siguiente">›</button>
+    </div>
+  </div>
+  <div class="post-shorts-pista">
+    <div class="post-short"><iframe src="https://www.tiktok.com/player/v1/7701491919683063060?description=0&amp;music_info=0" loading="lazy" allow="fullscreen" allowfullscreen title="Video corto 1 de 1"></iframe></div>
+  </div>
+</section>
+    
+    <div class="post-body" id="post-body"><p>ElevenLabs genera la voz de mis videos. Se paga por <strong>créditos</strong>: cada carácter del texto gasta una parte de crédito, según cómo y con qué modelo lo generes. Estos son los números que medí.</p>
+<p>Todas las cifras son del 26 de octubre de 2026. Los precios de ElevenLabs pueden cambiar. Los soles se calculan a S/ 3,60 por dólar.</p>
+<h2>1. Lo que me costaba al empezar</h2>
+<p>Generaba la voz desde la página web de ElevenLabs, con el modelo <code>eleven_v4</code>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Costo medio de un video</td>
+<td>≈ 3.225 créditos ≈ USD 0,48 ≈ S/ 1,75</td>
+</tr>
+<tr>
+<td>Videos al mes que quiero publicar</td>
+<td>75 a 90</td>
+</tr>
+<tr>
+<td>Costo de la voz al mes</td>
+<td>S/ 130 a 160 (≈ USD 36 a 44)</td>
+</tr>
+</tbody>
+</table>
+<p>El costo medio sale de 35.476 créditos gastados en 11 videos. Incluye las tomas que repetí.</p>
+<h2>2. Qué cambia el precio</h2>
+<p>Un mismo texto gasta créditos distintos según dónde y con qué modelo lo generes.</p>
+<table>
+<thead>
+<tr>
+<th>Forma de generar la voz</th>
+<th>Créditos por carácter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web, modelo <code>eleven_v4</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>API, modelo <code>eleven_v4</code></td>
+<td>0,4</td>
+</tr>
+<tr>
+<td>API, modelo <code>eleven_v4_turbo</code></td>
+<td>0,2</td>
+</tr>
+</tbody>
+</table>
+<p>La <strong>API</strong> es la forma de pedirle la voz a ElevenLabs desde un programa, sin entrar a la página web. Con el mismo modelo, gasta menos de la mitad.</p>
+<p>El modelo <strong>turbo</strong> es una versión más rápida de <code>eleven_v4</code>. En mi prueba sonaba casi igual, y cuesta la mitad.</p>
+<h2>3. El modelo que descarté</h2>
+<p>También probé <code>eleven_flash_v2_5</code>, que es todavía más barato. A mí me sonó peor, y la voz es lo primero que se nota en un video. Lo descarté.</p>
+<p>Probé los tres modelos con el mismo párrafo.</p>
+<h2>4. Cuánto me cuesta ahora</h2>
+<p>Con la API y el modelo turbo:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Antes</th>
+<th>Ahora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un video</td>
+<td>≈ USD 0,48 · S/ 1,75</td>
+<td>≈ USD 0,10 · S/ 0,36</td>
+</tr>
+<tr>
+<td>Un mes (75 a 90 videos)</td>
+<td>S/ 130 a 160 · USD 36 a 44</td>
+<td>S/ 40 a 60 · USD 11 a 16</td>
+</tr>
+</tbody>
+</table>
+<p>Un video de unos 2.500 caracteres gasta ≈ 500 créditos con turbo.</p>
+<p>Es casi cinco veces menos. El costo mensual usa la suscripción Starter (30.000 créditos) más una o dos recargas de USD 5 (25.000 créditos cada una).</p>
+<h2>5. Lo que no incluye</h2>
+<p>Esto es solo la voz. Exportar el video es otro costo, aparte. Con el render en la nube, este mismo video costó USD 0,071.</p>
+<h2>6. Qué me llevo</h2>
+<ol>
+<li>Si nunca optimizas, el costo se te va de las manos.</li>
+<li>Si optimizas antes de empezar, nunca empiezas.</li>
+<li>Yo empecé caro, aprendí rápido y ahora ajusto.</li>
+</ol></div>
+    
+    <nav class="post-nav">
+      
+      
+    </nav>
+  </article>
+
+  <!-- TOC DERECHO -->
+  <aside class="sidebar-der">
+    <div class="sidebar-section-title">En esta página</div>
+    <nav class="toc-lista" id="toc"></nav>
+  </aside>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>const CURRENT_SLUG = 'costos-de-elevenlabs';</script>
+<script src="/assets/sidebar.js?v=7"></script>
+<script src="/assets/post.js?v=2"></script>
+
+</body>
+</html>
