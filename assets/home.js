@@ -20,7 +20,6 @@ async function init() {
   const catUrl = new URLSearchParams(location.search).get('cat');
   if (catUrl && CATEGORIAS[catUrl]) categoriaActiva = catUrl;
 
-  renderStats();
   renderCatGrid();
   renderPosts(getPostsFiltrados());
 }
@@ -28,9 +27,13 @@ async function init() {
 // ─── CONTADORES JUNTO AL TÍTULO ───────────────────────────────────────────────
 // Salen de posts.json (solo posts visibles). Videos = los de TikTok
 // (`videos-verticales`); el blog ya no incrusta videos de YouTube.
+// Con una categoría activa cuentan solo los de esa categoría; se llama desde
+// renderCatGrid(), que corre al cargar y en cada cambio de categoría. No se
+// llama desde renderPosts() para que la búsqueda no cambie los totales.
 function renderStats() {
-  const posts = todosLosPosts.length;
-  const videos = todosLosPosts.reduce((n, p) => n + (p['videos-verticales'] || []).length, 0);
+  const base = getPostsFiltrados();
+  const posts = base.length;
+  const videos = base.reduce((n, p) => n + (p['videos-verticales'] || []).length, 0);
   const el = document.getElementById('homeStats');
   if (!el) return;
   el.textContent = `${posts} ${posts === 1 ? 'post' : 'posts'} · ${videos} ${videos === 1 ? 'video' : 'videos'}`;
@@ -49,6 +52,7 @@ function renderCatGrid() {
   // adelanta antes del primer pintado cuando la URL trae ?cat= — así ambos
   // caminos (carga inicial y clic dentro de la página) quedan consistentes.
   document.documentElement.classList.toggle('cat-activa', !!categoriaActiva);
+  renderStats();
 
   const grid = document.getElementById('catGrid');
   grid.innerHTML = '';
