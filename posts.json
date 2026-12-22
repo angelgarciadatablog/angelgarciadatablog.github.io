@@ -1,5 +1,51 @@
 [
   {
+    "titulo": "Certificaciones de nube y datos: qué son y cómo elegir una",
+    "slug": "como-elegir-una-certificacion",
+    "categoria": "portafolio-web",
+    "tags": [
+      "datablog",
+      "portafolio-web"
+    ],
+    "updated": "2026-12-22",
+    "posts-relacionados": [],
+    "video-youtube": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7721671299063483668"
+    ],
+    "sistema-operativo": "Mac, Windows & Linux",
+    "repositorio": "",
+    "descripcion": "Qué es una certificación de nube y datos, en qué se diferencia de un curso o una insignia, cómo son sus niveles y qué revisar antes de pagar el examen.",
+    "serie": "certificaciones-para-tu-cv",
+    "series-relacionadas": "",
+    "parte-anterior": "",
+    "parte-siguiente": "certificaciones-de-google-cloud"
+  },
+  {
+    "titulo": "Certificaciones de Google Cloud: las 15 y las 3 de datos",
+    "slug": "certificaciones-de-google-cloud",
+    "categoria": "portafolio-web",
+    "tags": [
+      "datablog",
+      "portafolio-web",
+      "google-cloud"
+    ],
+    "updated": "2026-12-22",
+    "posts-relacionados": [],
+    "video-youtube": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7721671499626614037",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7721671633643113748"
+    ],
+    "sistema-operativo": "Mac, Windows & Linux",
+    "repositorio": "",
+    "descripcion": "Las 15 certificaciones de Google Cloud agrupadas por camino y nivel, con precio, vigencia e idioma, y qué herramientas evalúan las tres de datos.",
+    "serie": "certificaciones-para-tu-cv",
+    "series-relacionadas": "",
+    "parte-anterior": "como-elegir-una-certificacion",
+    "parte-siguiente": ""
+  },
+  {
     "titulo": "rm: borrar archivos y carpetas",
     "slug": "borrar-archivos-y-carpetas-con-rm",
     "categoria": "bash-shell",
