@@ -1,5 +1,30 @@
 [
   {
+    "titulo": "Google Skills: cómo estudiar una certificación de Google Cloud",
+    "slug": "estudiar-con-google-skills",
+    "categoria": "portafolio-web",
+    "tags": [
+      "datablog",
+      "portafolio-web",
+      "google-cloud"
+    ],
+    "updated": "2026-12-24",
+    "posts-relacionados": [],
+    "video-youtube": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7722411293835119924",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7722411705015340340",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7722411930836536577"
+    ],
+    "sistema-operativo": "Mac, Windows & Linux",
+    "repositorio": "",
+    "descripcion": "Las piezas de Google Skills, el camino de una certificación desde la ruta hasta el examen y qué ruta tomar primero.",
+    "serie": "certificaciones-para-tu-cv",
+    "series-relacionadas": "",
+    "parte-anterior": "certificaciones-de-google-cloud",
+    "parte-siguiente": ""
+  },
+  {
     "titulo": "Certificaciones de nube y datos: qué son y cómo elegir una",
     "slug": "como-elegir-una-certificacion",
     "categoria": "portafolio-web",
@@ -43,7 +68,7 @@
     "serie": "certificaciones-para-tu-cv",
     "series-relacionadas": "",
     "parte-anterior": "como-elegir-una-certificacion",
-    "parte-siguiente": ""
+    "parte-siguiente": "estudiar-con-google-skills"
   },
   {
     "titulo": "rm: borrar archivos y carpetas",
