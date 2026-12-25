@@ -8,7 +8,7 @@
       "portafolio-web",
       "google-cloud"
     ],
-    "updated": "2026-12-24",
+    "updated": "2026-12-25",
     "posts-relacionados": [],
     "video-youtube": [],
     "videos-verticales": [
@@ -22,6 +22,31 @@
     "serie": "certificaciones-para-tu-cv",
     "series-relacionadas": "",
     "parte-anterior": "certificaciones-de-google-cloud",
+    "parte-siguiente": "certificaciones-de-microsoft"
+  },
+  {
+    "titulo": "Certificaciones de Microsoft: las 51 y mi ruta de 6",
+    "slug": "certificaciones-de-microsoft",
+    "categoria": "portafolio-web",
+    "tags": [
+      "datablog",
+      "portafolio-web",
+      "microsoft"
+    ],
+    "updated": "2026-12-25",
+    "posts-relacionados": [],
+    "video-youtube": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7722950489754602804",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7722950786854014229",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7722950976738725141"
+    ],
+    "sistema-operativo": "Mac, Windows & Linux",
+    "repositorio": "",
+    "descripcion": "Las certificaciones de Microsoft y GitHub con su código de examen, sus niveles y la ruta de seis que elegí para datos.",
+    "serie": "certificaciones-para-tu-cv",
+    "series-relacionadas": "",
+    "parte-anterior": "estudiar-con-google-skills",
     "parte-siguiente": ""
   },
   {
