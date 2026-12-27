@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>git push, pull, clone y fetch · Angel García</title>
+  <meta name="description" content="Cómo llevar tu repo a GitHub y trabajar con un compañero: git push, clone, pull y fetch explicados en palabras simples." />
+  <link rel="canonical" href="https://www.angelgarciadatablog.com/git-push-pull-clone-fetch/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="git push, pull, clone y fetch" />
+  <meta property="og:description" content="Cómo llevar tu repo a GitHub y trabajar con un compañero: git push, clone, pull y fetch explicados en palabras simples." />
+  <meta property="og:url" content="https://www.angelgarciadatablog.com/git-push-pull-clone-fetch/" />
+  <meta property="og:image" content="https://www.angelgarciadatablog.com/assets/generico_og_banner_all_post.png" />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/styles.css?v=5" />
+  <link rel="stylesheet" href="/assets/post.css?v=4" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script>
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({"titulo": "git push, pull, clone y fetch", "categoria": "git", "serie": "git-para-analistas", "series_relacionadas": "", "slug": "git-push-pull-clone-fetch", "sistema_operativo": "mac-windows", "fecha_publicacion": "2026-12-26", "video_youtube": [], "videos_verticales": ["https://www.tiktok.com/@angelgarciadatablog/video/7723775556990405909", "https://www.tiktok.com/@angelgarciadatablog/video/7723775634723392789"]});
+</script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KDXJ37SD');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KDXJ37SD"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav class="topnav">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="menu-btn" onclick="abrirSidebar()" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="topnav-logo" href="/">Angel García</a>
+  </div>
+  <div class="topnav-links">
+    <a href="/">Inicio</a>
+    <div class="topnav-cursos">
+      <button type="button" class="topnav-cursos-btn" aria-expanded="false" aria-haspopup="true">Cursos<span class="topnav-chev"></span></button>
+      <div class="topnav-cursos-menu">
+        <a href="/curso-sql/">SQL desde cero<span>Gratis · 12 bloques</span></a>
+      </div>
+    </div>
+    <!-- Portafolio oculto hasta tener casos publicados: <a href="/portafolio">Portafolio</a> -->
+    <a href="https://www.youtube.com/@angelgarciadatablog" target="_blank">YouTube</a>
+    <a href="https://www.linkedin.com/in/angelgarciachanga/" target="_blank">LinkedIn</a>
+  </div>
+</nav>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="cerrarSidebar()"></div>
+
+<!-- SIDEBAR FIJO -->
+<aside id="sidebar">
+  <div class="search-box">
+    <input type="text" placeholder="Buscar..." oninput="filtrarSidebar(this.value)" />
+  </div>
+  <nav id="sidebarNav"></nav>
+</aside>
+
+<!-- LAYOUT POST -->
+<div class="post-layout">
+
+  <article class="post-content">
+    <a class="post-volver" href="/?cat=git">← Volver a Git</a>
+    <div class="post-meta">
+      <div class="post-meta-chips">
+        <span class="post-categoria">git</span>
+        <span class="post-so">Mac & Windows</span>
+      </div>
+    </div>
+    <h1 class="post-titulo">git push, pull, clone y fetch</h1>
+    <div class="post-tags-row">
+      <div class="post-tags"><span class="post-tag">datablog</span> <span class="post-tag">git</span></div>
+      <span class="post-updated">Actualizado: 2026-12-26</span>
+      <button class="btn-descargar" onclick="descargarPDF()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PDF
+      </button>
+    </div>
+    <hr class="post-divider" />
+    
+<section class="post-shorts" aria-label="Videos cortos">
+  <div class="post-shorts-cabecera">
+    <span class="post-shorts-titulo">En video corto · 2</span>
+    <div class="post-shorts-flechas">
+      <button type="button" class="post-shorts-flecha" data-dir="-1" aria-label="Video anterior">‹</button>
+      <button type="button" class="post-shorts-flecha" data-dir="1" aria-label="Video siguiente">›</button>
+    </div>
+  </div>
+  <div class="post-shorts-pista">
+    <div class="post-short"><iframe src="https://www.tiktok.com/player/v1/7723775556990405909?description=0&amp;music_info=0" loading="lazy" allow="fullscreen" allowfullscreen title="Video corto 1 de 2"></iframe></div>
+    <div class="post-short"><iframe src="https://www.tiktok.com/player/v1/7723775634723392789?description=0&amp;music_info=0" loading="lazy" allow="fullscreen" allowfullscreen title="Video corto 2 de 2"></iframe></div>
+  </div>
+</section>
+    
+    <div class="post-body" id="post-body"><h2>1. La nube</h2>
+<p>Un repo que solo está en tu laptop se pierde si la laptop se malogra. <strong>GitHub</strong> es uno de los lugares más usados para guardar repos en la nube.</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git push</code></td>
+<td>Sube tus commits a la nube</td>
+</tr>
+<tr>
+<td><code>git clone</code></td>
+<td>Trae el repo completo por primera vez</td>
+</tr>
+<tr>
+<td><code>git fetch</code></td>
+<td>Trae las novedades sin tocar tus archivos</td>
+</tr>
+<tr>
+<td><code>git pull</code></td>
+<td>Trae las novedades y las aplica</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Subir tu repo por primera vez</h2>
+<p>Crea un repositorio vacío en GitHub y, desde la carpeta de tu reporte:</p>
+<pre><code class="language-bash">git branch -M main                        # nombra &quot;main&quot; a la rama principal
+git remote add origin &lt;URL del repo&gt;      # le dice a git dónde está la nube
+git push -u origin main                   # sube tus commits
+</code></pre>
+<p>Las siguientes veces basta con:</p>
+<pre><code class="language-bash">git push
+</code></pre>
+<p>Solo sube lo que tiene commit.</p>
+<h2>3. Traerlo a otra laptop</h2>
+<p>Tu compañero, con permiso sobre el repo, lo trae una sola vez:</p>
+<pre><code class="language-bash">git clone &lt;URL del repo&gt;
+</code></pre>
+<p>Desde ese momento hay tres copias: la de la nube, la tuya y la de tu compañero. No se actualizan solas.</p>
+<h2>4. Mirar antes de traer</h2>
+<p>Subiste el commit 20 y tu compañero subió tres más: la nube va en el 23 y tu laptop sigue en el 20.</p>
+<pre><code class="language-bash">git fetch                            # pregunta a la nube
+git log --oneline HEAD..origin/main  # los tres commits que te faltan
+</code></pre>
+<p>Después de <code>git fetch</code>, tu reporte sigue igual.</p>
+<h2>5. Ponerte al día</h2>
+<pre><code class="language-bash">git pull
+</code></pre>
+<p>Ahora tu laptop pasa del commit 20 al 23.</p>
+<p>Si tú y tu compañero cambiaron la misma parte, aparece un <strong>conflicto</strong>: git se detiene y te pide decidir con qué versión quedarte.</p>
+<blockquote>
+<p><strong>Nota:</strong> Power BI Desktop abierto = detecta los cambios del <code>git pull</code> y te pide aplicarlos.</p>
+</blockquote>
+<h2>6. Recursos</h2>
+<ul>
+<li><a href="https://docs.github.com/es/get-started/git-basics/about-remote-repositories">Acerca de los repositorios remotos, en GitHub</a></li>
+<li><a href="https://git-scm.com/docs/git-fetch">Documentación de git fetch</a></li>
+<li><a href="https://git-scm.com/docs/git-pull">Documentación de git pull</a></li>
+<li><a href="https://learn.microsoft.com/es-es/power-bi/developer/projects/projects-git">Integración de git en proyectos de Power BI</a></li>
+</ul></div>
+    
+    <nav class="post-nav">
+      <a class="nav-anterior" href="/comandos-basicos-de-git"><span class="nav-label">← Anterior en la serie</span><span class="nav-titulo">Comandos básicos de git</span></a>
+      
+    </nav>
+  </article>
+
+  <!-- TOC DERECHO -->
+  <aside class="sidebar-der">
+    <div class="sidebar-section-title">En esta página</div>
+    <nav class="toc-lista" id="toc"></nav>
+  </aside>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>const CURRENT_SLUG = 'git-push-pull-clone-fetch';</script>
+<script src="/assets/sidebar.js?v=7"></script>
+<script src="/assets/post.js?v=2"></script>
+
+</body>
+</html>

@@ -1,5 +1,51 @@
 [
   {
+    "titulo": "Comandos básicos de git",
+    "slug": "comandos-basicos-de-git",
+    "categoria": "git",
+    "tags": [
+      "datablog",
+      "git"
+    ],
+    "updated": "2026-12-26",
+    "posts-relacionados": [],
+    "video-youtube": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7723775000980819220",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7723775178311765269"
+    ],
+    "sistema-operativo": "mac-windows",
+    "repositorio": "",
+    "descripcion": "Qué es git y sus primeros comandos (init, add y commit), explicados para analistas de datos con un reporte de Power BI como ejemplo.",
+    "serie": "git-para-analistas",
+    "series-relacionadas": "",
+    "parte-anterior": "",
+    "parte-siguiente": "git-push-pull-clone-fetch"
+  },
+  {
+    "titulo": "git push, pull, clone y fetch",
+    "slug": "git-push-pull-clone-fetch",
+    "categoria": "git",
+    "tags": [
+      "datablog",
+      "git"
+    ],
+    "updated": "2026-12-26",
+    "posts-relacionados": [],
+    "video-youtube": [],
+    "videos-verticales": [
+      "https://www.tiktok.com/@angelgarciadatablog/video/7723775556990405909",
+      "https://www.tiktok.com/@angelgarciadatablog/video/7723775634723392789"
+    ],
+    "sistema-operativo": "mac-windows",
+    "repositorio": "",
+    "descripcion": "Cómo llevar tu repo a GitHub y trabajar con un compañero: git push, clone, pull y fetch explicados en palabras simples.",
+    "serie": "git-para-analistas",
+    "series-relacionadas": "",
+    "parte-anterior": "comandos-basicos-de-git",
+    "parte-siguiente": ""
+  },
+  {
     "titulo": "Google Skills: cómo estudiar una certificación de Google Cloud",
     "slug": "estudiar-con-google-skills",
     "categoria": "portafolio-web",
